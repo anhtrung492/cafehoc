@@ -134,37 +134,129 @@ export const sfx = {
   },
 };
 
-const MELODY = [
-  523, 659, 784, 659, 880, 784, 659, 0,
-  587, 659, 784, 587, 523, 0, 392, 0,
-  523, 659, 784, 1047, 880, 784, 659, 0,
-  587, 784, 659, 587, 523, 0, 0, 0,
+const BGM_TRACKS = [
+  {
+    name: '☀️ Hộp Nhạc Nắng Mai',
+    tempo: 440,
+    wave: 'sine',
+    notes: [
+      523, 659, 784, 659, 880, 784, 659, 0,
+      587, 659, 784, 587, 523, 0, 392, 0,
+      523, 659, 784, 1047, 880, 784, 659, 0,
+      587, 784, 659, 587, 523, 0, 0, 0,
+    ],
+    bass: [262, 0, 0, 0, 349, 0, 0, 0, 294, 0, 0, 0, 262, 0, 196, 0, 262, 0, 0, 0, 349, 0, 0, 0, 392, 0, 0, 0, 262, 0, 0, 0],
+  },
+  {
+    name: '🦋 Kìa Con Bướm Vàng',
+    tempo: 400,
+    wave: 'triangle',
+    notes: [
+      523, 587, 659, 523, 523, 587, 659, 523,
+      659, 698, 784, 0, 659, 698, 784, 0,
+      784, 880, 784, 698, 659, 523, 784, 880,
+      784, 698, 659, 523, 523, 392, 523, 0,
+    ],
+    bass: [262, 0, 0, 0, 262, 0, 0, 0, 330, 0, 392, 0, 330, 0, 392, 0, 392, 0, 349, 0, 330, 0, 392, 0, 392, 0, 330, 0, 262, 196, 262, 0],
+  },
+  {
+    name: '⭐ Ngôi Sao Lấp Lánh',
+    tempo: 460,
+    wave: 'sine',
+    notes: [
+      523, 523, 784, 784, 880, 880, 784, 0,
+      698, 698, 659, 659, 587, 587, 523, 0,
+      784, 784, 698, 698, 659, 659, 587, 0,
+      784, 784, 698, 698, 659, 659, 587, 0,
+    ],
+    bass: [262, 0, 392, 0, 349, 0, 262, 0, 349, 0, 262, 0, 294, 0, 262, 0, 392, 0, 349, 0, 330, 0, 294, 0, 392, 0, 349, 0, 330, 0, 294, 0],
+  },
+  {
+    name: '🌸 Khu Vườn Cổ Tích',
+    tempo: 450,
+    wave: 'sine',
+    notes: [
+      392, 494, 587, 784, 659, 587, 494, 0,
+      440, 494, 523, 659, 587, 0, 392, 0,
+      392, 494, 587, 784, 880, 784, 659, 587,
+      523, 494, 440, 587, 392, 0, 0, 0,
+    ],
+    bass: [196, 0, 0, 0, 330, 0, 0, 0, 262, 0, 0, 0, 294, 0, 196, 0, 196, 0, 0, 0, 262, 0, 0, 0, 220, 0, 294, 0, 196, 0, 0, 0],
+  },
+  {
+    name: '☁️ Bồng Bềnh Trên Mây',
+    tempo: 480,
+    wave: 'triangle',
+    notes: [
+      349, 440, 523, 698, 587, 523, 440, 0,
+      392, 440, 466, 587, 523, 0, 349, 0,
+      523, 587, 698, 587, 523, 440, 392, 0,
+      440, 523, 466, 392, 349, 0, 0, 0,
+    ],
+    bass: [175, 0, 0, 0, 233, 0, 0, 0, 262, 0, 0, 0, 175, 0, 0, 0, 262, 0, 233, 0, 220, 0, 196, 0, 220, 0, 262, 0, 175, 0, 0, 0],
+  },
 ];
+
+let bgmTrackIdx = 0;
+let bgmLoopCount = 0;
+
+function playBgmVoice(freq, vol, dur, wave) {
+  if (!actx || !freq || vol <= 0.001) return;
+  const o = actx.createOscillator();
+  const g = actx.createGain();
+  const t = actx.currentTime;
+  o.type = wave;
+  o.frequency.setValueAtTime(freq, t);
+  g.gain.setValueAtTime(0.0001, t);
+  g.gain.exponentialRampToValueAtTime(vol, t + 0.03);
+  g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+  o.connect(g).connect(actx.destination);
+  o.start(t);
+  o.stop(t + dur + 0.04);
+}
 
 export const bgm = {
   start() {
     if (bgmTimer || !store.settings.bgm) return;
-    bgmTimer = setInterval(() => {
-      if (document.hidden || !store.settings.bgm || !actx || actx.state !== 'running') return;
-      const f = MELODY[bgmStep++ % MELODY.length];
-      if (!f) return;
-      const vol = (store.settings.bgmVol || 0.22) * 0.17 * (bgmDucked ? 0.28 : 1);
-      if (vol <= 0.001) return;
-      const o = actx.createOscillator();
-      const g = actx.createGain();
-      const t = actx.currentTime;
-      o.type = 'sine';
-      o.frequency.setValueAtTime(f, t);
-      g.gain.setValueAtTime(0.0001, t);
-      g.gain.exponentialRampToValueAtTime(vol, t + 0.03);
-      g.gain.exponentialRampToValueAtTime(0.0001, t + 0.42);
-      o.connect(g).connect(actx.destination);
-      o.start(t);
-      o.stop(t + 0.45);
-    }, 460);
+    const stepFn = () => {
+      if (!store.settings.bgm) { bgmTimer = null; return; }
+      const track = BGM_TRACKS[bgmTrackIdx % BGM_TRACKS.length];
+      let delay = track.tempo;
+      if (!document.hidden && actx && actx.state === 'running') {
+        const idx = bgmStep % track.notes.length;
+        const f = track.notes[idx];
+        const bf = track.bass ? track.bass[idx] : 0;
+        const baseVol = (store.settings.bgmVol || 0.22) * 0.16 * (bgmDucked ? 0.26 : 1);
+        if (f) playBgmVoice(f, baseVol, (track.tempo / 1000) * 0.92, track.wave);
+        if (bf) playBgmVoice(bf, baseVol * 0.42, (track.tempo / 1000) * 1.45, 'sine');
+        bgmStep++;
+        if (bgmStep >= track.notes.length) {
+          bgmStep = 0;
+          bgmLoopCount++;
+          // Sau 2 vòng mỗi bài tự động chuyển êm sang bài nhạc nền tiếp theo
+          if (bgmLoopCount >= 2) {
+            bgmLoopCount = 0;
+            bgmTrackIdx = (bgmTrackIdx + 1) % BGM_TRACKS.length;
+            delay = 1100;
+          }
+        }
+      }
+      bgmTimer = setTimeout(stepFn, delay);
+    };
+    bgmTimer = setTimeout(stepFn, 220);
   },
   stop() {
-    if (bgmTimer) { clearInterval(bgmTimer); bgmTimer = null; }
+    if (bgmTimer) { clearTimeout(bgmTimer); bgmTimer = null; }
+  },
+  nextTrack() {
+    bgmTrackIdx = (bgmTrackIdx + 1) % BGM_TRACKS.length;
+    bgmStep = 0;
+    bgmLoopCount = 0;
+    if (store.settings.bgm) { this.stop(); unlockAudio(); this.start(); }
+    return this.currentTrackName();
+  },
+  currentTrackName() {
+    return BGM_TRACKS[bgmTrackIdx % BGM_TRACKS.length].name;
   },
   toggle() {
     store.settings.bgm = !store.settings.bgm;

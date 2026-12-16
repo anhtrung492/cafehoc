@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffdce9"/>
+      <stop offset="52%" stop-color="#fff0f6"/>
+      <stop offset="100%" stop-color="#e8fbff"/>
+    </linearGradient>
+    <linearGradient id="h1" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#c9f6be"/><stop offset="100%" stop-color="#9fe898"/></linearGradient>
+    <linearGradient id="h2" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#b4f0b4"/><stop offset="100%" stop-color="#87dc8c"/></linearGradient>
+  </defs>
+  <rect width="1280" height="720" fill="url(#sky)"/>
+  <!-- Soft Pastel Rainbow -->
+  <g fill="none" stroke-linecap="round" opacity="0.58">
+    <path d="M160 600 A480 440 0 0 1 1120 600" stroke="#ff9ebb" stroke-width="34"/>
+    <path d="M194 600 A446 406 0 0 1 1086 600" stroke="#ffc38b" stroke-width="34"/>
+    <path d="M228 600 A412 372 0 0 1 1052 600" stroke="#ffe985" stroke-width="34"/>
+    <path d="M262 600 A378 338 0 0 1 1018 600" stroke="#a6ebb2" stroke-width="34"/>
+    <path d="M296 600 A344 304 0 0 1 984 600" stroke="#9cd8ff" stroke-width="34"/>
+    <path d="M330 600 A310 270 0 0 1 950 600" stroke="#cbb8ff" stroke-width="32"/>
+  </g>
+  <!-- Fluffy Clouds -->
+  <g fill="#ffffff" opacity="0.9">
+    <path d="M88 180 Q76 135 126 132 Q154 96 204 118 Q248 118 242 180 Z"/>
+    <path d="M970 156 Q960 116 1004 114 Q1034 80 1082 102 Q1126 106 1118 156 Z"/>
+    <path d="M520 118 Q514 92 544 90 Q566 68 600 84 Q628 88 622 118 Z"/>
+  </g>
+  <!-- Rolling Pastel Hills -->
+  <path d="M0 590 Q280 510 620 578 T1280 555 L1280 720 L0 720 Z" fill="url(#h1)"/>
+  <path d="M0 635 Q360 568 740 625 T1280 608 L1280 720 L0 720 Z" fill="url(#h2)"/>
+  <!-- Tiny Pastel Flowers -->
+  <g opacity="0.85">
+    <circle cx="140" cy="650" r="10" fill="#ff9ebb"/><circle cx="140" cy="650" r="4" fill="#ffe066"/>
+    <circle cx="290" cy="668" r="9" fill="#9cd8ff"/><circle cx="290" cy="668" r="4" fill="#fff"/>
+    <circle cx="960" cy="660" r="10" fill="#ffd466"/><circle cx="960" cy="660" r="4" fill="#fff"/>
+    <circle cx="1125" cy="642" r="10" fill="#cbb8ff"/><circle cx="1125" cy="642" r="4" fill="#ffe066"/>
+  </g>
+</svg>

@@ -3,7 +3,7 @@
    Đã bỏ hệ thống Nhiệm vụ, Kho báu, Danh hiệu & Quà điểm danh.
    Tập trung nâng cao trải nghiệm Nuôi Thú tương tác trực tiếp trên iPad!
    ========================================================= */
-import { el, mascotBubble, mount, onUnmount, confetti, draggable, inside, pick, rand } from './dom.js';
+import { el, iconBtn, mascotBubble, mount, onUnmount, confetti, draggable, inside, pick, rand } from './dom.js';
 import { sfx, speak, PRAISE } from '../audio/sound.js';
 import { store } from '../storage/db.js';
 import { renderPetSvg } from './pet-svg.js';
@@ -19,7 +19,7 @@ export function createGamification({ rewards, nav }) {
   function topHeader(title, rightNodes = []) {
     const p = store.profile();
     return el('div', { class: 'top-bar' }, [
-      el('button', { class: 'icon-btn', text: '⬅', title: 'Về bản đồ', on: { click: () => { sfx.tap(); nav.showMap(false); } } }),
+      iconBtn('back', 'Về bản đồ', () => { sfx.tap(); nav.showMap(false); }),
       mascotBubble(title, true),
       ...(rightNodes.length ? rightNodes : [el('div', { class: 'star-badge', text: `⭐ ${p.stars}` })]),
     ]);

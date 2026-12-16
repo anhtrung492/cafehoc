@@ -2,7 +2,8 @@
    EduGame – CÁC MÀN HÌNH CHÍNH: CHÀO · BẢN ĐỒ 10 CHỦ ĐỀ · THẾ GIỚI · PHỤ HUYNH
    Đã bỏ Nhiệm vụ, Kho báu, Danh hiệu & Quà; tối ưu toàn diện hình ảnh cho iPad
    ========================================================= */
-import { el, img, mascotBubble, mount, holdButton, openParentGate, pick, COLORS } from './dom.js';
+import { el, img, iconBtn, iconSvg, mascotBubble, mount, holdButton, openParentGate, pick, COLORS } from './dom.js';
+import { maybeRotateBackground, nextBackground, currentBackground } from './theme-bg.js';
 import { unlockAudio, sfx, bgm, speak, audioClipCount } from '../audio/sound.js';
 import { store } from '../storage/db.js';
 
@@ -84,25 +85,23 @@ export function createScreens({ catalog, content, rewards, nav }) {
   /* ==================== 2. BẢN ĐỒ 10 CHỦ ĐỀ CHUẨN IPAD ==================== */
   function showMap(greet = false) {
     store.refreshPetStats();
+    maybeRotateBackground();
     const p = store.profile();
     const ageObj = catalog.ages[p.age] || catalog.ages.age3;
     const petDef = store.petDef(p.pet.type);
     const giftN = store.availableGifts();
     const petAlert = store.petNeedsAttention();
 
-    const bgmBtn = el('button', {
-      class: 'icon-btn',
-      text: store.settings.bgm ? '🎵' : '🔇',
-      title: 'Bật/tắt nhạc nền',
-      on: { click: () => { bgmBtn.textContent = bgm.toggle() ? '🎵' : '🔇'; } },
+    const bgmBtn = iconBtn(store.settings.bgm ? 'music' : 'mute', 'Bật/tắt nhạc nền', () => {
+      bgmBtn.innerHTML = iconSvg(bgm.toggle() ? 'music' : 'mute');
     });
 
     const topBar = el('div', { class: 'top-bar' }, [
-      el('button', { class: 'icon-btn', text: '🏠', title: 'Trang chủ', on: { click: () => { sfx.tap(); showWelcome(); } } }),
+      iconBtn('home', 'Trang chủ', () => { sfx.tap(); showWelcome(); }),
       mascotBubble(`Chào ${p.name}! Hôm nay mình học chủ đề nào ta?`, true),
       bgmBtn,
       el('div', { class: 'star-badge', text: `⭐ ${p.stars}` }),
-      el('button', { class: 'icon-btn', text: '⚙️', title: 'Phụ huynh', on: { click: () => openParentGate(showParent) } }),
+      iconBtn('settings', 'Phụ huynh', () => openParentGate(showParent)),
     ]);
 
     // Thanh tiện ích gọn gàng: Nuôi thú nâng cao · Album · Phòng Tranh + Bộ lọc ngay cùng hàng trên iPad
@@ -201,7 +200,7 @@ export function createScreens({ catalog, content, rewards, nav }) {
 
     mount(el('div', { class: 'screen island', style: `--c:${w.color}` }, [
       el('div', { class: 'top-bar' }, [
-        el('button', { class: 'icon-btn', text: '⬅', title: 'Về bản đồ', on: { click: () => { sfx.tap(); showMap(false); } } }),
+        iconBtn('back', 'Về bản đồ', () => { sfx.tap(); showMap(false); }),
         mascotBubble(`${w.emoji} ${w.say}! Bé chọn trò chơi mình thích nha!`, true),
         el('div', { class: 'star-badge', text: `⭐ ${p.stars}` }),
       ]),
@@ -304,10 +303,22 @@ export function createScreens({ catalog, content, rewards, nav }) {
     });
 
     const audioCard = el('div', { class: 'card' }, [
-      el('h3', { text: '🔊 Âm thanh & Nhắc nghỉ mắt' }),
-      el('p', { class: 'hint', text: `🎙️ Đã nạp ${audioClipCount()} file giọng đọc offline + Web Audio API.` }),
+      el('h3', { text: '🔊 Âm thanh, Hình nền & Nghỉ mắt' }),
+      el('p', { class: 'hint', text: `🎙️ Đã nạp ${audioClipCount()} file giọng đọc offline + 5 bản nhạc nền tự động chuyển.` }),
       el('label', {}, ['Tốc độ giọng đọc: ', rateSlider]),
-      el('label', { class: 'inline' }, [bgmCheck, 'Nhạc nền hộp nhạc nhẹ nhàng']),
+      el('label', { class: 'inline' }, [bgmCheck, 'Nhạc nền 5 giai điệu tự động đổi bài']),
+      el('div', { style: 'display:flex; gap:8px; flex-wrap:wrap; margin:4px 0 8px;' }, [
+        el('button', {
+          class: 'small-btn',
+          text: `🎵 Đổi nhạc (${bgm.currentTrackName()})`,
+          on: { click: (e) => { const nm = bgm.nextTrack(); e.currentTarget.textContent = `🎵 Đổi nhạc (${nm})`; } },
+        }),
+        el('button', {
+          class: 'small-btn',
+          text: `🖼️ Đổi nền (${currentBackground().name})`,
+          on: { click: (e) => { const bg = nextBackground(); e.currentTarget.textContent = `🖼️ Đổi nền (${bg.name})`; } },
+        }),
+      ]),
       el('label', { class: 'inline' }, [sfxCheck, 'Hiệu ứng âm thanh vui nhộn']),
       el('label', {}, ['Nhắc nghỉ mắt sau (phút, 0 = tắt): ', breakInput]),
       el('label', {}, ['Giới hạn chơi mỗi ngày (phút, 0 = tắt): ', limitInput]),
@@ -372,7 +383,7 @@ export function createScreens({ catalog, content, rewards, nav }) {
 
     mount(el('div', { class: 'screen parent' }, [
       el('div', { class: 'top-bar' }, [
-        el('button', { class: 'icon-btn', text: '⬅', title: 'Quay lại', on: { click: () => showMap(false) } }),
+        iconBtn('back', 'Quay lại', () => showMap(false)),
         el('h2', { text: '👨‍👩‍👧 Khu vực Phụ huynh (100% Offline trên thiết bị)' }),
       ]),
       el('div', { class: 'parent-body' }, [

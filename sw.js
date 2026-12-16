@@ -1,5 +1,5 @@
 /* Service Worker – giúp EduGame hoạt động 100% Offline trên iPad & máy tính */
-const CACHE_NAME = 'edugame-offline-v2';
+const CACHE_NAME = 'edugame-offline-v4';
 
 const CORE_ASSETS = [
   './',
@@ -14,6 +14,7 @@ const CORE_ASSETS = [
   './js/storage/db.js',
   './js/audio/sound.js',
   './js/ui/dom.js',
+  './js/ui/theme-bg.js',
   './js/ui/pet-svg.js',
   './js/ui/runner.js',
   './js/ui/gamification.js',
@@ -24,6 +25,10 @@ const CORE_ASSETS = [
   './js/games/engine-count.js',
   './js/games/index.js',
   './assets/images/background.jpg',
+  './assets/images/backgrounds/bg-rainbow.svg',
+  './assets/images/backgrounds/bg-ocean.svg',
+  './assets/images/backgrounds/bg-forest.svg',
+  './assets/images/backgrounds/bg-sunset.svg',
   './assets/images/mascot.jpg',
   './assets/images/mascot-cheer.jpg',
   './assets/images/icon-192.png',

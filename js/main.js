@@ -6,6 +6,7 @@
 import { store } from './storage/db.js';
 import { setAudioManifest } from './audio/sound.js';
 import { startBreakMonitor } from './ui/dom.js';
+import { startBackgroundAutoCycle } from './ui/theme-bg.js';
 import { buildGameRegistry } from './games/index.js';
 import { createRunner } from './ui/runner.js';
 import { createGamification } from './ui/gamification.js';
@@ -37,6 +38,7 @@ async function bootstrap() {
 
     Object.assign(nav, screens, gamification, runner);
 
+    startBackgroundAutoCycle(45000);
     startBreakMonitor();
     nav.showWelcome();
 

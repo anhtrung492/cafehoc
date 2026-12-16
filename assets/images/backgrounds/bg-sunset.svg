@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#d8ccff"/>
+      <stop offset="48%" stop-color="#ffe2ec"/>
+      <stop offset="100%" stop-color="#fff4d2"/>
+    </linearGradient>
+    <linearGradient id="cloudhill" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#f3ecff"/>
+    </linearGradient>
+  </defs>
+  <rect width="1280" height="720" fill="url(#sky)"/>
+  <!-- Glowing Crescent Moon -->
+  <g transform="translate(132,118)">
+    <circle r="48" fill="#ffe680"/>
+    <circle cx="18" cy="-8" r="40" fill="#dccff9"/>
+  </g>
+  <!-- Soft Pastel Stars -->
+  <g fill="#fff8c4" opacity="0.92">
+    <circle cx="340" cy="96" r="6"/><circle cx="520" cy="64" r="5"/>
+    <circle cx="760" cy="88" r="7"/><circle cx="960" cy="70" r="5"/>
+    <circle cx="1140" cy="126" r="8"/><circle cx="1040" cy="176" r="4.5"/>
+  </g>
+  <!-- Dreamy Fluffy Cloud Horizon -->
+  <g fill="url(#cloudhill)" opacity="0.94">
+    <circle cx="90" cy="670" r="130"/><circle cx="270" cy="680" r="145"/>
+    <circle cx="480" cy="690" r="150"/><circle cx="700" cy="682" r="155"/>
+    <circle cx="930" cy="686" r="150"/><circle cx="1150" cy="672" r="160"/>
+    <rect x="0" y="650" width="1280" height="70"/>
+  </g>
+</svg>

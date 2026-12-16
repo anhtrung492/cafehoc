@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#bdeaff"/>
+      <stop offset="68%" stop-color="#e8f9ff"/>
+      <stop offset="100%" stop-color="#d4f4ff"/>
+    </linearGradient>
+    <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#87dcff"/>
+      <stop offset="100%" stop-color="#5cc2f5"/>
+    </linearGradient>
+    <linearGradient id="sand" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fff0bf"/>
+      <stop offset="100%" stop-color="#fde094"/>
+    </linearGradient>
+  </defs>
+  <rect width="1280" height="720" fill="url(#sky)"/>
+  <!-- Warm Sun -->
+  <circle cx="1140" cy="112" r="54" fill="#ffe270" opacity="0.92"/>
+  <circle cx="1140" cy="112" r="74" fill="#ffe270" opacity="0.22"/>
+  <!-- Clouds -->
+  <g fill="#ffffff" opacity="0.9">
+    <path d="M130 144 Q120 104 166 102 Q196 72 244 92 Q284 96 278 144 Z"/>
+    <path d="M640 120 Q634 90 668 88 Q692 66 728 82 Q756 86 752 120 Z"/>
+  </g>
+  <!-- Calm Ocean Waves -->
+  <path d="M0 520 Q160 492 320 520 T640 520 T960 520 T1280 520 L1280 720 L0 720 Z" fill="url(#sea)"/>
+  <path d="M0 572 Q180 546 360 572 T720 572 T1080 572 T1280 572 L1280 720 L0 720 Z" fill="#a2e6ff" opacity="0.55"/>
+  <!-- Cute Pastel Sailboat -->
+  <g transform="translate(1010,432)">
+    <polygon points="44,0 44,68 4,68" fill="#ff8fab" stroke="#5a4636" stroke-width="3" stroke-linejoin="round"/>
+    <polygon points="52,14 52,68 86,68" fill="#ffe066" stroke="#5a4636" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M0 72 L96 72 L80 96 L16 96 Z" fill="#ffffff" stroke="#5a4636" stroke-width="3" stroke-linejoin="round"/>
+  </g>
+  <!-- Golden Sandy Beach -->
+  <path d="M0 645 Q380 595 760 638 T1280 622 L1280 720 L0 720 Z" fill="url(#sand)"/>
+  <!-- Little Shells & Starfish -->
+  <circle cx="170" cy="676" r="14" fill="#ff9ebb" opacity="0.7"/>
+  <circle cx="1090" cy="672" r="12" fill="#ffb76b" opacity="0.75"/>
+</svg>

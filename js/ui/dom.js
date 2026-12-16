@@ -55,6 +55,29 @@ export function img(src, fallbackEmoji = '⭐', cls = '') {
   return wrap;
 }
 
+const UI_ICONS = {
+  home: `<svg viewBox="0 0 40 40" class="ic-svg" aria-hidden="true"><polygon points="20,5 5,19 35,19" fill="#ff7aa2" stroke="#5a4636" stroke-width="2.8" stroke-linejoin="round"/><rect x="10" y="18" width="20" height="16" rx="3" fill="#ffe082" stroke="#5a4636" stroke-width="2.8"/><rect x="16.5" y="23" width="7" height="11" rx="2" fill="#4ea8ff" stroke="#5a4636" stroke-width="2.2"/></svg>`,
+  back: `<svg viewBox="0 0 40 40" class="ic-svg" aria-hidden="true"><path d="M24 9 L12 20 L24 31" fill="none" stroke="#4ea8ff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M24 9 L12 20 L24 31" fill="none" stroke="#5a4636" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+  speaker: `<svg viewBox="0 0 40 40" class="ic-svg" aria-hidden="true"><polygon points="6,15 14,15 23,8 23,32 14,25 6,25" fill="#94a3b8" stroke="#5a4636" stroke-width="2.6" stroke-linejoin="round"/><path d="M27 14 Q32 20 27 26" fill="none" stroke="#38bdf8" stroke-width="3.2" stroke-linecap="round"/><path d="M31 10 Q38 20 31 30" fill="none" stroke="#38bdf8" stroke-width="3.2" stroke-linecap="round"/></svg>`,
+  music: `<svg viewBox="0 0 40 40" class="ic-svg" aria-hidden="true"><path d="M16 28 L16 11 L32 8 L32 25" fill="none" stroke="#8b5cf6" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="12.5" cy="29" rx="5" ry="4" fill="#8b5cf6" stroke="#5a4636" stroke-width="2.2"/><ellipse cx="28.5" cy="26" rx="5" ry="4" fill="#8b5cf6" stroke="#5a4636" stroke-width="2.2"/></svg>`,
+  mute: `<svg viewBox="0 0 40 40" class="ic-svg" aria-hidden="true"><polygon points="6,15 14,15 23,8 23,32 14,25 6,25" fill="#cbd5e1" stroke="#5a4636" stroke-width="2.6" stroke-linejoin="round"/><line x1="27" y1="14" x2="35" y2="26" stroke="#ff595e" stroke-width="3.4" stroke-linecap="round"/><line x1="35" y1="14" x2="27" y2="26" stroke="#ff595e" stroke-width="3.4" stroke-linecap="round"/></svg>`,
+  settings: `<svg viewBox="0 0 40 40" class="ic-svg" aria-hidden="true"><circle cx="20" cy="20" r="10.5" fill="none" stroke="#94a3b8" stroke-width="6" stroke-dasharray="5.2 4.2"/><circle cx="20" cy="20" r="7.5" fill="#e2e8f0" stroke="#5a4636" stroke-width="2.6"/><circle cx="20" cy="20" r="3" fill="#4ea8ff"/></svg>`,
+};
+
+export function iconSvg(name) {
+  return UI_ICONS[name] || '';
+}
+
+export function iconBtn(iconName, title, onClick, extraClass = '') {
+  return el('button', {
+    class: 'icon-btn' + (extraClass ? ' ' + extraClass : ''),
+    title,
+    'aria-label': title,
+    html: iconSvg(iconName),
+    on: { click: onClick },
+  });
+}
+
 export function mascotBubble(text = '', small = false) {
   return el('div', { class: 'mascot-talk' + (small ? ' small' : '') }, [
     img('assets/images/mascot.jpg', '🦉', 'mascot-img'),

@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#dce8ff"/>
+      <stop offset="58%" stop-color="#f2f6ff"/>
+      <stop offset="100%" stop-color="#e5fae8"/>
+    </linearGradient>
+    <linearGradient id="hill1" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#c3f2c7"/><stop offset="100%" stop-color="#92e0a0"/></linearGradient>
+    <linearGradient id="hill2" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#acebb3"/><stop offset="100%" stop-color="#7bd68d"/></linearGradient>
+  </defs>
+  <rect width="1280" height="720" fill="url(#sky)"/>
+  <!-- Soft Clouds -->
+  <g fill="#ffffff" opacity="0.88">
+    <path d="M210 146 Q202 110 244 108 Q272 80 316 98 Q352 102 346 146 Z"/>
+    <path d="M860 132 Q852 96 896 94 Q926 66 972 86 Q1010 90 1002 132 Z"/>
+  </g>
+  <!-- Distant Hills -->
+  <path d="M0 570 Q320 470 680 560 T1280 530 L1280 720 L0 720 Z" fill="url(#hill1)"/>
+  <!-- Rounded Fairy Trees Left & Right -->
+  <g transform="translate(44,442)">
+    <rect x="44" y="102" width="22" height="72" rx="10" fill="#c79a6b"/>
+    <circle cx="55" cy="70" r="52" fill="#8ee09c"/>
+    <circle cx="22" cy="88" r="32" fill="#a6ebae"/>
+    <circle cx="88" cy="90" r="30" fill="#a6ebae"/>
+  </g>
+  <g transform="translate(1105,430)">
+    <rect x="48" y="106" width="24" height="76" rx="10" fill="#c79a6b"/>
+    <circle cx="60" cy="72" r="56" fill="#8ee09c"/>
+    <circle cx="24" cy="94" r="34" fill="#a6ebae"/>
+    <circle cx="96" cy="92" r="34" fill="#a6ebae"/>
+  </g>
+  <!-- Foreground Hill -->
+  <path d="M0 632 Q420 572 840 628 T1280 612 L1280 720 L0 720 Z" fill="url(#hill2)"/>
+  <!-- Cute Pastel Mushrooms -->
+  <g transform="translate(215,610)">
+    <rect x="14" y="24" width="16" height="24" rx="7" fill="#fff5e6"/>
+    <path d="M2 28 C2 4 42 4 42 28 Z" fill="#ff8fab"/>
+    <circle cx="14" cy="17" r="4" fill="#fff"/><circle cx="28" cy="14" r="3.5" fill="#fff"/>
+  </g>
+  <g transform="translate(1010,612)">
+    <rect x="14" y="24" width="16" height="24" rx="7" fill="#fff5e6"/>
+    <path d="M2 28 C2 4 42 4 42 28 Z" fill="#ffb86b"/>
+    <circle cx="15" cy="16" r="4" fill="#fff"/><circle cx="28" cy="18" r="3.5" fill="#fff"/>
+  </g>
+</svg>

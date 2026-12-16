@@ -1,8 +1,9 @@
 /* =========================================================
    EduGame – KHUNG CHẠY TRÒ CHƠI & MÀN KHEN THƯỞNG (ES Module)
    ========================================================= */
-import { el, img, mascotBubble, mount, onUnmount, confetti, pick } from './dom.js';
+import { el, img, iconBtn, iconSvg, mascotBubble, mount, onUnmount, confetti, pick } from './dom.js';
 import { sfx, bgm, speak, PRAISE, TRY } from '../audio/sound.js';
+import { maybeRotateBackground } from './theme-bg.js';
 import { store } from '../storage/db.js';
 
 export function createRunner({ catalog, registry, nav }) {
@@ -16,17 +17,14 @@ export function createRunner({ catalog, registry, nav }) {
     const world = catalog.worlds.find((w) => w.id === meta.world);
     const stage = el('div', { class: 'stage' });
     const dots = el('div', { class: 'progress-dots' });
-    const repeatBtn = el('button', { class: 'icon-btn repeat-btn', text: '🔊', title: 'Nghe lại' });
-    const bgmBtn = el('button', {
-      class: 'icon-btn',
-      text: store.settings.bgm ? '🎵' : '🔇',
-      title: 'Bật/tắt nhạc nền',
-      on: { click: () => { bgmBtn.textContent = bgm.toggle() ? '🎵' : '🔇'; } },
+    const repeatBtn = iconBtn('speaker', 'Nghe lại', () => {}, 'repeat-btn');
+    const bgmBtn = iconBtn(store.settings.bgm ? 'music' : 'mute', 'Bật/tắt nhạc nền', () => {
+      bgmBtn.innerHTML = iconSvg(bgm.toggle() ? 'music' : 'mute');
     });
 
     const screen = el('div', { class: 'screen game-screen', style: `--c:${world?.color || '#4ea8ff'}` }, [
       el('div', { class: 'game-top' }, [
-        el('button', { class: 'icon-btn', text: '⬅', title: 'Quay lại', on: { click: () => { sfx.tap(); nav.showWorld(meta.world, false); } } }),
+        iconBtn('back', 'Quay lại', () => { sfx.tap(); nav.showWorld(meta.world, false); }),
         mascotBubble(meta.title, true),
         dots,
         repeatBtn,
@@ -141,19 +139,20 @@ export function createRunner({ catalog, registry, nav }) {
       actions.unshift(el('button', { class: 'big-btn yellow gift-pulse', text: `📘 Mở Sticker (${gifts})`, on: { click: () => { sfx.gift(); nav.showAlbum(true); } } }));
     }
 
-    const ov = el('div', { class: 'overlay' }, [
-      el('div', { class: 'reward-card' }, [
+    const ov = el('div', { class: 'overlay reward-overlay' }, [
+      el('div', { class: 'reward-card reward-win-card' }, [
         img('assets/images/mascot-cheer.jpg', '🦉', 'reward-mascot'),
         el('h2', { text: 'Hoan hô bé giỏi quá! 🎉' }),
         el('div', { class: 'reward-stars' }, [1, 2, 3].map((i) =>
           el('span', { class: 'reward-star' + (i <= stars ? ' on' : ''), style: `animation-delay:${i * 0.14}s`, text: '⭐' })
         )),
-        el('p', { class: 'pet-bonus-hint', text: `+${stars} ⭐ · +2 🍎 thức ăn & +20 XP cho ${pet.name}!` }),
-        gifts > 0 ? el('p', { class: 'gift-hint', text: `📘 Bé có ${gifts} Sticker mới đang chờ dán vào Album!` }) : null,
+        el('p', { class: 'pet-bonus-hint', text: `+${stars} ⭐ · +2 🍎 & +20 XP cho ${pet.name}!` }),
+        gifts > 0 ? el('p', { class: 'gift-hint', text: `📘 Có ${gifts} Sticker mới trong Album!` }) : null,
         el('div', { class: 'reward-actions' }, actions),
       ]),
     ]);
     document.body.append(ov);
+    maybeRotateBackground();
     onUnmount(() => ov.remove());
     speak(['Hoan hô! Bé hoàn thành trò chơi rồi, giỏi quá trời luôn!']);
   }
