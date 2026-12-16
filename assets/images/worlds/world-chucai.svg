@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 240">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#ffe0ec"/><stop offset="100%" stop-color="#fff8fb"/></linearGradient>
+    <linearGradient id="hill" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#c3f2b6"/><stop offset="100%" stop-color="#8de28a"/></linearGradient>
+  </defs>
+  <rect width="400" height="240" fill="url(#sky)"/>
+  <path d="M266 56 Q278 36 302 42 Q320 30 338 46 Q356 48 350 64 L266 64 Z" fill="#fff"/>
+  <ellipse cx="200" cy="226" rx="225" ry="52" fill="url(#hill)" stroke="#5eb868" stroke-width="4"/>
+  <!-- Cute Pencil Tree -->
+  <g transform="translate(52,32)">
+    <circle cx="50" cy="48" r="36" fill="#95e19a" stroke="#5a4636" stroke-width="4"/>
+    <circle cx="24" cy="62" r="24" fill="#a8e8aa" stroke="#5a4636" stroke-width="4"/>
+    <circle cx="76" cy="62" r="24" fill="#a8e8aa" stroke="#5a4636" stroke-width="4"/>
+    <rect x="40" y="64" width="20" height="86" rx="6" fill="#ffca3a" stroke="#5a4636" stroke-width="4"/>
+    <rect x="40" y="54" width="20" height="14" rx="5" fill="#ff8fab" stroke="#5a4636" stroke-width="3.5"/>
+  </g>
+  <!-- Pastel ABC Cubes -->
+  <g transform="translate(152,118)">
+    <rect width="68" height="68" rx="16" fill="#ff7aa2" stroke="#5a4636" stroke-width="4.5"/>
+    <text x="34" y="49" text-anchor="middle" font-family="Arial Rounded MT Bold, sans-serif" font-size="42" font-weight="900" fill="#fff">A</text>
+  </g>
+  <g transform="translate(226,118)">
+    <rect width="68" height="68" rx="16" fill="#4ea8ff" stroke="#5a4636" stroke-width="4.5"/>
+    <text x="34" y="49" text-anchor="middle" font-family="Arial Rounded MT Bold, sans-serif" font-size="42" font-weight="900" fill="#fff">B</text>
+  </g>
+  <g transform="translate(190,48)">
+    <rect width="68" height="68" rx="16" fill="#ffca3a" stroke="#5a4636" stroke-width="4.5"/>
+    <text x="34" y="49" text-anchor="middle" font-family="Arial Rounded MT Bold, sans-serif" font-size="42" font-weight="900" fill="#5a4636">C</text>
+  </g>
+  <!-- Cute Storybook House -->
+  <g transform="translate(304,122)">
+    <rect x="6" y="26" width="60" height="44" rx="8" fill="#fff3d1" stroke="#5a4636" stroke-width="4"/>
+    <polygon points="36,0 0,30 72,30" fill="#ff758f" stroke="#5a4636" stroke-width="4" stroke-linejoin="round"/>
+    <rect x="26" y="44" width="20" height="26" rx="8" fill="#ff9f5a" stroke="#5a4636" stroke-width="3.5"/>
+  </g>
+</svg>

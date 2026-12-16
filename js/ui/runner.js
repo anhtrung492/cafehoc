@@ -129,20 +129,16 @@ export function createRunner({ catalog, registry, nav }) {
 
   function showReward(meta, stars) {
     const gifts = store.availableGifts();
-    const chests = store.openableChestsCount();
-    const quests = store.claimableQuestsCount();
-    const petName = store.profile().pet.name;
+    const pet = store.profile().pet;
+    const petDef = store.petDef(pet.type);
 
     const actions = [
+      el('button', { class: 'big-btn yellow', text: `${petDef.icon} Thăm ${pet.name}`, on: { click: () => { sfx.sparkle(); nav.showPet('feed'); } } }),
       el('button', { class: 'big-btn blue', text: '🔁 Chơi lại', on: { click: () => { sfx.tap(); runGame(meta.id); } } }),
       el('button', { class: 'big-btn green', text: '🗺️ Chọn trò khác', on: { click: () => { sfx.tap(); nav.showWorld(meta.world, false); } } }),
     ];
     if (gifts > 0) {
-      actions.unshift(el('button', { class: 'big-btn yellow gift-pulse', text: `🎁 Mở quà (${gifts})`, on: { click: () => { sfx.gift(); nav.showAlbum(true); } } }));
-    } else if (chests > 0) {
-      actions.unshift(el('button', { class: 'big-btn yellow gift-pulse', text: `💎 Mở rương (${chests})`, on: { click: () => { sfx.gift(); nav.showTreasureMap(); } } }));
-    } else if (quests > 0) {
-      actions.unshift(el('button', { class: 'big-btn yellow gift-pulse', text: `📋 Nhận thưởng (${quests})`, on: { click: () => { sfx.gift(); nav.showQuests(); } } }));
+      actions.unshift(el('button', { class: 'big-btn yellow gift-pulse', text: `📘 Mở Sticker (${gifts})`, on: { click: () => { sfx.gift(); nav.showAlbum(true); } } }));
     }
 
     const ov = el('div', { class: 'overlay' }, [
@@ -152,8 +148,8 @@ export function createRunner({ catalog, registry, nav }) {
         el('div', { class: 'reward-stars' }, [1, 2, 3].map((i) =>
           el('span', { class: 'reward-star' + (i <= stars ? ' on' : ''), style: `animation-delay:${i * 0.14}s`, text: '⭐' })
         )),
-        el('p', { class: 'pet-bonus-hint', text: `+${stars} ⭐ · +1 🍎 thức ăn & +15 XP cho ${petName}!` }),
-        gifts > 0 ? el('p', { class: 'gift-hint', text: `🎁 Bé có ${gifts} hộp quà Sticker mới đang chờ mở!` }) : null,
+        el('p', { class: 'pet-bonus-hint', text: `+${stars} ⭐ · +2 🍎 thức ăn & +20 XP cho ${pet.name}!` }),
+        gifts > 0 ? el('p', { class: 'gift-hint', text: `📘 Bé có ${gifts} Sticker mới đang chờ dán vào Album!` }) : null,
         el('div', { class: 'reward-actions' }, actions),
       ]),
     ]);

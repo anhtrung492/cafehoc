@@ -1,5 +1,5 @@
 /* Service Worker – giúp EduGame hoạt động 100% Offline trên iPad & máy tính */
-const CACHE_NAME = 'edugame-offline-v1';
+const CACHE_NAME = 'edugame-offline-v2';
 
 const CORE_ASSETS = [
   './',
@@ -14,6 +14,7 @@ const CORE_ASSETS = [
   './js/storage/db.js',
   './js/audio/sound.js',
   './js/ui/dom.js',
+  './js/ui/pet-svg.js',
   './js/ui/runner.js',
   './js/ui/gamification.js',
   './js/ui/screens.js',
@@ -25,12 +26,18 @@ const CORE_ASSETS = [
   './assets/images/background.jpg',
   './assets/images/mascot.jpg',
   './assets/images/mascot-cheer.jpg',
-  './assets/images/island-letters.jpg',
-  './assets/images/island-counting.jpg',
-  './assets/images/island-math.jpg',
-  './assets/images/island-computer.jpg',
   './assets/images/icon-192.png',
   './assets/images/icon-512.png',
+  './assets/images/worlds/world-mausac.svg',
+  './assets/images/worlds/world-hinhhoc.svg',
+  './assets/images/worlds/world-demso.svg',
+  './assets/images/worlds/world-chucai.svg',
+  './assets/images/worlds/world-dongvat.svg',
+  './assets/images/worlds/world-logic.svg',
+  './assets/images/worlds/world-trinho.svg',
+  './assets/images/worlds/world-quansat.svg',
+  './assets/images/worlds/world-vandong.svg',
+  './assets/images/worlds/world-amnhac.svg',
 ];
 
 self.addEventListener('install', (event) => {

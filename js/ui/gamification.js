@@ -1,344 +1,567 @@
 /* =========================================================
-   EduGame – NHIỆM VỤ · KHO BÁU · THÚ CƯNG · DANH HIỆU · ALBUM · PHÒNG TRANH
-   Lưu dữ liệu bằng IndexedDB (tranh vẽ & hồ sơ) + LocalStorage (ES Module)
+   EduGame – THÚ CƯNG ẢO NÂNG CAO · ALBUM STICKER · PHÒNG TRANH (ES Module)
+   Đã bỏ hệ thống Nhiệm vụ, Kho báu, Danh hiệu & Quà điểm danh.
+   Tập trung nâng cao trải nghiệm Nuôi Thú tương tác trực tiếp trên iPad!
    ========================================================= */
-import { el, mascotBubble, mount, confetti, draggable, inside, pick } from './dom.js';
+import { el, mascotBubble, mount, onUnmount, confetti, draggable, inside, pick, rand } from './dom.js';
 import { sfx, speak, PRAISE } from '../audio/sound.js';
-import { store, todayStr } from '../storage/db.js';
+import { store } from '../storage/db.js';
+import { renderPetSvg } from './pet-svg.js';
+
+const ROOM_DECOR = {
+  meadow: ['☀️', '☁️', '🌻', '🦋'],
+  beach:  ['☀️', '🌴', '🐚', '⛵'],
+  cloud:  ['🌈', '☁️', '⭐', '✨'],
+  space:  ['🌙', '🪐', '⭐', '🚀'],
+};
 
 export function createGamification({ rewards, nav }) {
-  function topHeader(title, rightEl = null) {
+  function topHeader(title, rightNodes = []) {
     const p = store.profile();
     return el('div', { class: 'top-bar' }, [
       el('button', { class: 'icon-btn', text: '⬅', title: 'Về bản đồ', on: { click: () => { sfx.tap(); nav.showMap(false); } } }),
       mascotBubble(title, true),
-      rightEl || el('div', { class: 'star-badge', text: `⭐ ${p.stars}` }),
+      ...(rightNodes.length ? rightNodes : [el('div', { class: 'star-badge', text: `⭐ ${p.stars}` })]),
     ]);
   }
 
-  /* ==================== 1. HỆ THỐNG NHIỆM VỤ ==================== */
-  function showQuests(tab = 'daily') {
+  /* ==================== 1. NGÔI NHÀ THÚ CƯNG NÂNG CAO ==================== */
+  let petTab = 'feed'; // 'feed' | 'bath' | 'play' | 'sleep' | 'dress'
+
+  function showPet(initialTab = petTab) {
+    petTab = initialTab;
+    store.refreshPetStats();
     const p = store.profile();
-    const list = tab === 'daily' ? store.dailyQuests(p) : store.milestoneQuests(p);
-    const claimedArr = tab === 'daily' ? p.quests.claimedDaily : p.quests.claimedMilestones;
+    const pet = p.pet;
+    const def = store.petDef(pet.type);
+    const stage = store.petStage(pet.level);
+    const needXp = store.petNeedXp(pet.level);
+    const roomDef = rewards.petRooms.find((r) => r.id === pet.room) || rewards.petRooms[0];
 
-    const tabs = el('div', { class: 'map-filters' }, [
-      el('button', { class: 'filter-pill' + (tab === 'daily' ? ' active' : ''), text: '☀️ Nhiệm vụ hôm nay', on: { click: () => { sfx.tap(); showQuests('daily'); } } }),
-      el('button', { class: 'filter-pill' + (tab === 'mile' ? ' active' : ''), text: '🏆 Cột mốc phiêu lưu', on: { click: () => { sfx.tap(); showQuests('mile'); } } }),
-    ]);
+    // Trạng thái biểu cảm tạm thời
+    let tempMood = '';
+    let bathLeft = 0;
+    let ballHits = 0;
+    let activeTimers = [];
+    const schedule = (fn, ms) => { const id = setTimeout(fn, ms); activeTimers.push(id); return id; };
+    onUnmount(() => activeTimers.forEach((id) => clearTimeout(id)));
 
-    const cards = list.map((q) => {
-      const done = q.cur >= q.goal;
-      const claimed = claimedArr.includes(q.id);
-      const pct = Math.min(100, Math.round((q.cur / q.goal) * 100));
+    const starBadge = el('div', { class: 'star-badge', text: `⭐ ${p.stars}` });
+    const foodBadge = el('div', { class: 'star-badge food-badge', text: `🍎 ${pet.food}` });
 
-      const right = claimed
-        ? el('span', { class: 'q-done-tag', text: '✔ Đã nhận' })
-        : done
-          ? el('button', {
-              class: 'big-btn yellow q-claim-btn gift-pulse',
-              text: '🎁 Nhận quà',
-              on: {
-                click: async () => {
-                  claimedArr.push(q.id);
-                  p.stars += q.reward.stars || 0;
-                  p.pet.food += q.reward.food || 0;
-                  p.treasure.keys += q.reward.keys || 0;
-                  store.checkTitles();
-                  await store.saveProfile(p);
-                  sfx.gift();
-                  confetti(36);
-                  speak('Chúc mừng bé nhận được phần thưởng nhiệm vụ!');
-                  showQuests(tab);
-                },
-              },
-            })
-          : el('span', { class: 'q-progress-txt', text: `${Math.min(q.cur, q.goal)}/${q.goal}` });
-
-      return el('div', { class: 'quest-card' + (done && !claimed ? ' ready' : '') + (claimed ? ' claimed' : '') }, [
-        el('span', { class: 'quest-icon', text: q.icon }),
-        el('div', { class: 'quest-info' }, [
-          el('div', { class: 'quest-title', text: q.title }),
-          el('div', { class: 'quest-reward', text: q.label }),
-          el('div', { class: 'quest-bar' }, [el('div', { class: 'quest-bar-fill', style: `width:${pct}%` })]),
-        ]),
-        right,
-      ]);
+    // --- Phòng Thú Cưng (bên trái trên iPad ngang / phía trên trên dọc) ---
+    const room = el('div', {
+      class: 'pet-room-pro' + (pet.sleeping ? ' is-night' : ''),
+      style: `--room-bg:${roomDef.bg}`,
     });
 
-    mount(el('div', { class: 'screen gm-screen' }, [
-      topHeader('Hoàn thành nhiệm vụ để nhận sao và thức ăn cho thú cưng nha!'),
-      tabs,
-      el('div', { class: 'gm-scroll' }, cards),
-    ]));
-    speak('Bé xem các nhiệm vụ hôm nay và bấm nhận quà khi xong nha!');
-  }
-
-  /* ==================== 2. BẢN ĐỒ KHO BÁU ==================== */
-  function showTreasureMap() {
-    const p = store.profile();
-    const summary = el('div', { class: 'tr-summary' }, [
-      el('span', { class: 'tr-chip', text: `⭐ ${p.stars} sao` }),
-      el('span', { class: 'tr-chip key-chip', text: `🔑 ${p.treasure.keys} chìa khóa` }),
-      el('span', { class: 'tr-chip', text: `💎 ${p.treasure.opened.length}/${rewards.treasureStops.length} rương` }),
+    const decorIcons = ROOM_DECOR[roomDef.id] || ROOM_DECOR.meadow;
+    const decorLayer = el('div', { class: 'pet-decor-layer' }, [
+      el('span', { class: 'pdec d1', text: pet.sleeping ? '🌙' : decorIcons[0] }),
+      el('span', { class: 'pdec d2', text: pet.sleeping ? '✨' : decorIcons[1] }),
+      el('span', { class: 'pdec d3', text: pet.sleeping ? '⭐' : decorIcons[2] }),
+      el('span', { class: 'pdec d4', text: pet.sleeping ? '✨' : decorIcons[3] }),
     ]);
 
-    const nodes = rewards.treasureStops.map((st, idx) => {
-      const opened = p.treasure.opened.includes(st.id);
-      const canOpen = !opened && (p.stars >= st.needStars || p.treasure.keys > 0);
-      const byKey = !opened && p.stars < st.needStars && p.treasure.keys > 0;
-
-      const action = opened
-        ? el('span', { class: 'q-done-tag', text: '✨ Đã mở' })
-        : canOpen
-          ? el('button', {
-              class: 'big-btn yellow q-claim-btn gift-pulse',
-              text: byKey ? '🔑 Mở bằng chìa' : '🎁 Mở rương!',
-              on: {
-                click: async () => {
-                  if (byKey) p.treasure.keys = Math.max(0, p.treasure.keys - 1);
-                  p.treasure.opened.push(st.id);
-                  p.stars += st.reward.stars || 0;
-                  p.pet.food += st.reward.food || 0;
-                  if (st.reward.acc && !p.pet.unlockedAcc.includes(st.reward.acc)) {
-                    p.pet.unlockedAcc.push(st.reward.acc);
-                    p.pet.accessory = st.reward.acc;
-                  }
-                  store.checkTitles();
-                  await store.saveProfile(p);
-                  sfx.gift();
-                  confetti(46);
-                  speak(`Hoan hô! Bé mở được rương kho báu ${st.name} rồi!`);
-                  showTreasureMap();
-                },
-              },
-            })
-          : el('span', { class: 'tr-lock', text: `🔒 Cần ${st.needStars} ⭐` });
-
-      return el('div', { class: 'tr-node' + (opened ? ' opened' : canOpen ? ' ready' : '') }, [
-        el('div', { class: 'tr-step-num', text: String(idx + 1) }),
-        el('div', { class: 'tr-icon', text: st.icon }),
-        el('div', { class: 'tr-body' }, [
-          el('div', { class: 'tr-name', text: st.name }),
-          el('div', { class: 'tr-rw', text: st.reward.label }),
-        ]),
-        action,
-      ]);
-    });
-
-    mount(el('div', { class: 'screen gm-screen' }, [
-      topHeader('Thu thập thật nhiều ngôi sao để mở hết rương kho báu nha!'),
-      summary,
-      el('div', { class: 'gm-scroll' }, nodes),
-    ]));
-    speak('Chào mừng bé đến bản đồ kho báu! Chạm vào rương đang sáng để mở quà nha!');
-  }
-
-  /* ==================== 3. THÚ CƯNG ẢO ==================== */
-  function showPet() {
-    const p = store.profile();
-    const petDef = rewards.pets.find((x) => x.id === p.pet.type) || rewards.pets[0];
-    const accObj = rewards.petAccessories.find((a) => a.id === p.pet.accessory);
-
-    const switchRow = el('div', { class: 'pet-switch-row' }, rewards.pets.map((pt) =>
-      el('button', {
-        class: 'filter-pill' + (pt.id === p.pet.type ? ' active' : ''),
-        text: `${pt.stages[2]} ${pt.name}`,
-        on: {
-          click: async () => {
-            sfx.tap();
-            p.pet.type = pt.id;
-            p.pet.name = pt.name;
-            await store.saveProfile(p);
-            showPet();
-          },
-        },
-      })
-    ));
-
-    const room = el('div', { class: 'pet-room', style: `--pc:${petDef.color}` });
-    const spriteBtn = el('button', {
-      class: 'pet-sprite-btn',
+    const nameLabel = el('span', { class: 'pet-name-txt', text: `${pet.name}` });
+    const levelLabel = el('span', { class: 'pet-stage-tag', text: `Lv.${pet.level} · ${stage.title}` });
+    const renameBtn = el('button', {
+      class: 'pet-rename-btn',
+      text: '✏️',
+      title: 'Đặt tên thú cưng',
       on: {
         click: () => {
-          sfx.jump();
-          spriteBtn.classList.remove('pet-hop'); void spriteBtn.offsetWidth; spriteBtn.classList.add('pet-hop');
-          spawnFloat('💖');
-          speak(`${p.pet.name} thích được bé chơi cùng lắm!`);
+          sfx.tap();
+          openRenameModal();
         },
       },
-    }, [
-      accObj ? el('span', { class: 'pet-hat', text: accObj.emoji }) : null,
-      el('span', { class: 'pet-big-emoji', text: store.petStageEmoji() }),
+    });
+    const roomHeader = el('div', { class: 'pet-room-head' }, [nameLabel, renameBtn, levelLabel]);
+
+    const petHitZone = el('div', { class: 'pet-char-wrap', style: `--pscale:${stage.scale}` });
+    const interactiveLayer = el('div', { class: 'pet-fx-layer' });
+
+    const xpFill = el('div', { class: 'pet-xp-fill', style: `width:${Math.min(100, Math.round((pet.xp / needXp) * 100))}%` });
+    const xpTxt = el('div', { class: 'pet-xp-lbl', text: `Kinh nghiệm: ${pet.xp}/${needXp} XP` });
+    const xpBarWrap = el('div', { class: 'pet-xp-wrap' }, [
+      el('div', { class: 'pet-xp-bar' }, [xpFill]),
+      xpTxt,
     ]);
 
-    function spawnFloat(em) {
-      const sp = el('span', { class: 'pet-float', text: em, style: `left:${35 + Math.random() * 30}%; top:35%` });
-      room.append(sp);
-      setTimeout(() => sp.remove(), 1100);
+    room.append(decorLayer, roomHeader, petHitZone, interactiveLayer, xpBarWrap);
+
+    function currentMood() {
+      if (tempMood) return tempMood;
+      if (pet.sleeping) return 'sleep';
+      if (pet.hunger < 45) return 'hungry';
+      if (pet.happy >= 85) return 'happy';
+      return 'idle';
     }
 
-    room.append(
-      el('div', { class: 'pet-lv-pill', text: `${p.pet.name} · Cấp ${p.pet.level}` }),
-      spriteBtn,
-      el('div', { class: 'pet-xp-wrap' }, [
-        el('div', { class: 'pet-xp-bar' }, [el('div', { class: 'pet-xp-fill', style: `width:${Math.min(100, p.pet.xp * 2)}%` })]),
-        el('div', { class: 'pet-xp-lbl', text: `Kinh nghiệm: ${p.pet.xp}/50 XP · 🍎 ${p.pet.food} thức ăn` }),
-      ])
-    );
+    function renderCharacter() {
+      const curDef = store.petDef(pet.type);
+      const curStage = store.petStage(pet.level);
+      petHitZone.style.setProperty('--pscale', curStage.scale);
+      petHitZone.innerHTML = renderPetSvg({
+        def: curDef,
+        mood: currentMood(),
+        accessory: pet.accessory,
+        level: pet.level,
+      });
+    }
 
-    const meter = (label, val, col) =>
-      el('div', { class: 'pet-meter' }, [
-        el('span', { class: 'pm-lbl', text: label }),
-        el('div', { class: 'pm-bar' }, [el('div', { class: 'pm-fill', style: `width:${val}%; background:${col}` })]),
+    function spawnFloat(em, xPct = 42 + Math.random() * 16, yPct = 42) {
+      const sp = el('span', { class: 'pet-float', text: em, style: `left:${xPct}%; top:${yPct}%` });
+      room.append(sp);
+      schedule(() => sp.remove(), 1100);
+    }
+
+    function hopPet(mood = 'happy', ms = 950) {
+      tempMood = mood;
+      renderCharacter();
+      petHitZone.classList.remove('pet-hop'); void petHitZone.offsetWidth; petHitZone.classList.add('pet-hop');
+      schedule(() => { tempMood = ''; renderCharacter(); }, ms);
+    }
+
+    // Chạm trực tiếp cưng nựng thú cưng
+    petHitZone.addEventListener('pointerdown', async (e) => {
+      e.preventDefault();
+      if (pet.sleeping) {
+        pet.sleeping = false;
+        room.classList.remove('is-night');
+        await store.saveProfile(p);
+        sfx.sparkle();
+        hopPet('happy');
+        speak(`${pet.name} thức dậy rồi! Chào bé yêu nha!`);
+        refreshMetersAndBadges();
+        renderDrawer();
+        return;
+      }
+      sfx.jump();
+      pet.happy = Math.min(100, pet.happy + 4);
+      pet.lastCareAt = Date.now();
+      await store.saveProfile(p);
+      hopPet('happy');
+      spawnFloat(pick(['💖', '✨', '🎵', '💕']));
+      refreshMetersAndBadges();
+      speak(store.petDef(pet.type).voice || `${pet.name} thích được bé vuốt ve lắm!`);
+    });
+
+    // --- Thanh 4 chỉ số + 5 Tab chăm sóc + Ngăn thao tác ---
+    const meters = {
+      hunger: { fill: el('div', { class: 'pm-fill' }), val: el('span', { class: 'pm-num' }) },
+      happy:  { fill: el('div', { class: 'pm-fill' }), val: el('span', { class: 'pm-num' }) },
+      clean:  { fill: el('div', { class: 'pm-fill' }), val: el('span', { class: 'pm-num' }) },
+      energy: { fill: el('div', { class: 'pm-fill' }), val: el('span', { class: 'pm-num' }) },
+    };
+
+    const meterRow = (label, key, color) => {
+      meters[key].fill.style.background = color;
+      return el('div', { class: 'pet-meter-mini' }, [
+        el('div', { class: 'pm-head' }, [el('span', { text: label }), meters[key].val]),
+        el('div', { class: 'pm-bar' }, [meters[key].fill]),
       ]);
+    };
 
-    async function doCare(kind) {
-      if (kind === 'feed') {
-        if (p.pet.food <= 0) {
+    const statsGrid = el('div', { class: 'pet-stats-grid' }, [
+      meterRow('🍎 No bụng', 'hunger', '#ff924c'),
+      meterRow('😊 Vui vẻ', 'happy', '#ff7aa2'),
+      meterRow('🫧 Sạch sẽ', 'clean', '#3b9eff'),
+      meterRow('💤 Năng lượng', 'energy', '#9b72ff'),
+    ]);
+
+    function refreshMetersAndBadges() {
+      const curNeed = store.petNeedXp(pet.level);
+      const curStage = store.petStage(pet.level);
+      starBadge.textContent = `⭐ ${p.stars}`;
+      foodBadge.textContent = `🍎 ${pet.food}`;
+      nameLabel.textContent = pet.name;
+      levelLabel.textContent = `Lv.${pet.level} · ${curStage.title}`;
+      xpFill.style.width = `${Math.min(100, Math.round((pet.xp / curNeed) * 100))}%`;
+      xpTxt.textContent = `Kinh nghiệm: ${pet.xp}/${curNeed} XP`;
+      ['hunger', 'happy', 'clean', 'energy'].forEach((k) => {
+        const v = Math.max(0, Math.min(100, Math.round(pet[k])));
+        meters[k].fill.style.width = `${v}%`;
+        meters[k].val.textContent = `${v}%`;
+      });
+    }
+
+    async function rewardXp(xpAmt, msg) {
+      pet.lastCareAt = Date.now();
+      const leveled = store.addPetXp(xpAmt);
+      await store.saveProfile(p);
+      refreshMetersAndBadges();
+      if (leveled) {
+        sfx.win();
+        confetti(46);
+        hopPet('happy', 1500);
+        speak(`Hoan hô! ${pet.name} đã lớn lên Cấp ${pet.level} rồi!`);
+      } else if (msg) {
+        speak(msg);
+      }
+    }
+
+    // --- Cho thú ăn (chạm hoặc kéo trực tiếp vào miệng thú!) ---
+    async function feedFood(food) {
+      if (pet.sleeping) {
+        sfx.tap();
+        speak(`${pet.name} đang ngủ ngon rồi, bé đánh thức bạn ấy dậy trước nha!`);
+        return;
+      }
+      if (food.costStars > 0) {
+        if (p.stars < food.costStars) {
           sfx.wrong();
-          speak('Hết táo rồi! Bé chơi thêm một trò chơi để có thêm táo cho thú cưng nha!');
+          speak(`Cần ${food.costStars} ngôi sao để mua ${food.name}. Bé chơi thêm trò chơi để kiếm sao nha!`);
           return;
         }
-        p.pet.food--;
-        p.pet.hunger = Math.min(100, p.pet.hunger + 18);
-        p.pet.happy = Math.min(100, p.pet.happy + 8);
-        spawnFloat('🍎');
-      } else if (kind === 'play') {
-        p.pet.happy = Math.min(100, p.pet.happy + 15);
-        spawnFloat('🎵');
-      } else if (kind === 'wash') {
-        p.pet.clean = Math.min(100, p.pet.clean + 20);
-        spawnFloat('🫧');
+        p.stars -= food.costStars;
+      } else {
+        if (pet.food < food.costFood) {
+          sfx.wrong();
+          speak('Hết thức ăn rồi! Bé chơi thêm một trò chơi để có thêm hai phần thức ăn nha!');
+          return;
+        }
+        pet.food -= food.costFood;
       }
-      p.quests.todayPetCare++;
-      const leveled = store.addPetXp(15);
-      store.checkTitles();
-      await store.saveProfile(p);
-      if (leveled) { sfx.win(); confetti(35); speak(`Hoan hô! ${p.pet.name} đã lên cấp ${p.pet.level} rồi!`); }
-      else { sfx.sparkle(); speak(pick(PRAISE)); }
-      showPet();
+      pet.hunger = Math.min(100, pet.hunger + food.hunger);
+      pet.happy = Math.min(100, pet.happy + food.happy);
+      pet.energy = Math.min(100, pet.energy + food.energy);
+      pet.careStats.feeds++;
+      sfx.pop();
+      spawnFloat(food.emoji, 50, 52);
+      spawnFloat('💖', 46, 32);
+      hopPet('eating', 1100);
+      await rewardXp(food.xp, food.say);
+      renderDrawer();
     }
 
-    const accRow = el('div', { class: 'pet-acc-row' }, [
-      el('span', { class: 'acc-title', text: 'Phụ kiện:' }),
-      el('button', {
-        class: 'acc-btn' + (!p.pet.accessory ? ' active' : ''),
-        text: '✖',
-        title: 'Bỏ phụ kiện',
-        on: { click: async () => { sfx.tap(); p.pet.accessory = ''; await store.saveProfile(p); showPet(); } },
-      }),
-      ...rewards.petAccessories.map((a) => {
-        const owned = p.pet.unlockedAcc.includes(a.id);
-        return el('button', {
-          class: 'acc-btn' + (p.pet.accessory === a.id ? ' active' : '') + (!owned ? ' locked' : ''),
-          text: owned ? a.emoji : '🔒',
-          title: owned ? a.name : `${a.name} (Mở rương kho báu để nhận)`,
+    // --- Tắm bọt xà phòng tương tác chạm vỡ bong bóng ---
+    function startBathSession() {
+      if (pet.sleeping) {
+        speak(`${pet.name} đang ngủ, bé chạm vào bạn ấy để gọi dậy trước nha!`);
+        return;
+      }
+      interactiveLayer.innerHTML = '';
+      bathLeft = 7;
+      sfx.sparkle();
+      speak('Bé chạm vào các bong bóng xà phòng để tắm sạch cho thú cưng nha!');
+      for (let i = 0; i < bathLeft; i++) {
+        const b = el('button', {
+          class: 'pet-soap-bubble',
+          text: '🫧',
+          style: `left:${22 + rand(0, 56)}%; top:${26 + rand(0, 44)}%; animation-delay:${(i * 0.15).toFixed(2)}s`,
+        });
+        b.addEventListener('pointerdown', async (e) => {
+          e.preventDefault();
+          if (b.classList.contains('popped')) return;
+          b.classList.add('popped');
+          sfx.pop();
+          spawnFloat('✨', parseFloat(b.style.left), parseFloat(b.style.top));
+          bathLeft--;
+          pet.clean = Math.min(100, pet.clean + 6);
+          refreshMetersAndBadges();
+          if (bathLeft <= 0) {
+            interactiveLayer.innerHTML = '';
+            pet.clean = 100;
+            pet.happy = Math.min(100, pet.happy + 12);
+            pet.careStats.baths++;
+            hopPet('bath', 1300);
+            confetti(24);
+            await rewardXp(22, `Sạch thơm bóng loáng rồi! ${pet.name} thích tắm lắm!`);
+            renderDrawer();
+          }
+        });
+        interactiveLayer.append(b);
+      }
+    }
+
+    // --- Mini-game Tung Bóng tương tác ngay trong phòng thú ---
+    function startBallGame() {
+      if (pet.sleeping) {
+        speak(`${pet.name} đang ngủ rồi, bé đánh thức dậy rồi cùng chơi bóng nha!`);
+        return;
+      }
+      if (pet.energy < 15) {
+        sfx.wrong();
+        speak(`${pet.name} hơi buồn ngủ rồi, bé cho bạn ấy ngủ một giấc hoặc uống sữa nha!`);
+        return;
+      }
+      interactiveLayer.innerHTML = '';
+      ballHits = 0;
+      const GOAL = 5;
+      const ball = el('button', { class: 'pet-play-ball', text: '⚽', style: 'left:72%; top:28%' });
+      interactiveLayer.append(ball);
+      sfx.jump();
+      speak('Bé chạm vào trái banh năm lần để chơi tung bóng cùng thú cưng nha!');
+
+      ball.addEventListener('pointerdown', async (e) => {
+        e.preventDefault();
+        ballHits++;
+        sfx.jump();
+        hopPet('happy', 600);
+        spawnFloat('⭐', parseFloat(ball.style.left), parseFloat(ball.style.top));
+        ball.style.left = `${16 + rand(0, 68)}%`;
+        ball.style.top = `${18 + rand(0, 48)}%`;
+        pet.happy = Math.min(100, pet.happy + 5);
+        pet.energy = Math.max(10, pet.energy - 3);
+        refreshMetersAndBadges();
+        renderDrawer();
+
+        if (ballHits >= GOAL) {
+          interactiveLayer.innerHTML = '';
+          pet.happy = 100;
+          pet.careStats.plays++;
+          confetti(28);
+          await rewardXp(25, `Hoan hô! ${pet.name} bắt banh siêu giỏi luôn!`);
+          renderDrawer();
+        }
+      });
+    }
+
+    // --- Đổi tên thú cưng ---
+    function openRenameModal() {
+      const inp = el('input', { class: 'field', value: pet.name, maxlength: '14', style: 'width:100%; font-size:20px; text-align:center;' });
+      const ov = el('div', { class: 'overlay' }, [
+        el('div', { class: 'reward-card gate-card' }, [
+          el('h3', { text: '✏️ Đặt tên cho thú cưng' }),
+          inp,
+          el('div', { class: 'reward-actions' }, [
+            el('button', {
+              class: 'big-btn green',
+              text: '✔ Lưu tên',
+              on: {
+                click: async () => {
+                  const nm = inp.value.trim();
+                  if (nm) {
+                    pet.name = nm;
+                    await store.saveProfile(p);
+                    refreshMetersAndBadges();
+                  }
+                  ov.remove();
+                },
+              },
+            }),
+            el('button', { class: 'small-btn', text: 'Hủy', on: { click: () => ov.remove() } }),
+          ]),
+        ]),
+      ]);
+      document.body.append(ov);
+    }
+
+    const tabs = [
+      { id: 'feed',  label: '🍎 Cho ăn' },
+      { id: 'bath',  label: '🛁 Tắm bọt' },
+      { id: 'play',  label: '🎾 Tung bóng' },
+      { id: 'sleep', label: '🌙 Ngủ ngoan' },
+      { id: 'dress', label: '👗 Tủ đồ' },
+    ];
+    const tabBar = el('div', { class: 'pet-tabs' });
+    const drawer = el('div', { class: 'pet-drawer' });
+
+    function renderTabs() {
+      tabBar.innerHTML = '';
+      tabs.forEach((t) => {
+        tabBar.append(el('button', {
+          class: 'pet-tab-btn' + (petTab === t.id ? ' active' : ''),
+          text: t.label,
+          on: {
+            click: () => {
+              sfx.tap();
+              petTab = t.id;
+              interactiveLayer.innerHTML = '';
+              bathLeft = 0; ballHits = 0;
+              renderTabs();
+              renderDrawer();
+              if (t.id === 'bath') startBathSession();
+              if (t.id === 'play') startBallGame();
+            },
+          },
+        }));
+      });
+    }
+
+    function renderDrawer() {
+      drawer.innerHTML = '';
+      if (petTab === 'feed') {
+        drawer.append(el('p', { class: 'pet-tip', text: 'Chạm hoặc kéo món ăn vào bạn thú cưng nha!' }));
+        const grid = el('div', { class: 'pet-food-grid' }, rewards.petFoods.map((f) => {
+          const card = el('div', { class: 'pet-food-card' + (f.costStars > 0 ? ' special' : '') }, [
+            el('span', { class: 'pf-emoji', text: f.emoji }),
+            el('span', { class: 'pf-name', text: f.name }),
+            el('span', { class: 'pf-cost', text: f.costStars > 0 ? `⭐ ${f.costStars}` : `🍎 ${f.costFood}` }),
+          ]);
+          draggable(card, {
+            onTap: () => feedFood(f),
+            onDrop: (cx, cy) => { if (inside(cx, cy, room)) feedFood(f); },
+          });
+          return card;
+        }));
+        drawer.append(grid);
+        return;
+      }
+
+      if (petTab === 'bath') {
+        drawer.append(
+          el('p', { class: 'pet-tip', text: bathLeft > 0 ? `Còn ${bathLeft} bong bóng xà phòng! Bé chạm vỡ hết nha! 🫧` : 'Bạn thú cưng sạch thơm rồi! Bé có thể tắm thêm bất cứ lúc nào.' }),
+          el('button', { class: 'big-btn blue', text: '🫧 Tạo bong bóng tắm!', on: { click: startBathSession } })
+        );
+        return;
+      }
+
+      if (petTab === 'play') {
+        drawer.append(
+          el('p', { class: 'pet-tip', text: ballHits > 0 && ballHits < 5 ? `Đã tung trúng ${ballHits}/5 lần! Cố lên nào! ⚽` : 'Chạm trái banh đang bay trong phòng để chơi cùng thú cưng!' }),
+          el('button', { class: 'big-btn green', text: '⚽ Thả bóng chơi ngay!', on: { click: startBallGame } })
+        );
+        return;
+      }
+
+      if (petTab === 'sleep') {
+        drawer.append(
+          el('p', { class: 'pet-tip', text: pet.sleeping ? `${pet.name} đang ngủ say dưới bầu trời sao 🌙` : 'Cho thú cưng đi ngủ để hồi đầy 100% Năng lượng nha!' }),
+          el('button', {
+            class: 'big-btn ' + (pet.sleeping ? 'yellow' : 'blue'),
+            text: pet.sleeping ? '☀️ Đánh thức bạn ấy dậy' : '🌙 Tắt đèn cho thú ngủ',
+            on: {
+              click: async () => {
+                pet.sleeping = !pet.sleeping;
+                room.classList.toggle('is-night', pet.sleeping);
+                if (pet.sleeping) {
+                  pet.energy = Math.min(100, pet.energy + 35);
+                  pet.careStats.naps++;
+                  sfx.note(0);
+                  renderCharacter();
+                  await rewardXp(15, `Chúc ${pet.name} ngủ ngon mơ đẹp nha!`);
+                } else {
+                  pet.energy = 100;
+                  sfx.sparkle();
+                  hopPet('happy');
+                  await store.saveProfile(p);
+                  refreshMetersAndBadges();
+                  speak(`${pet.name} đã ngủ đủ giấc và tràn đầy năng lượng rồi!`);
+                }
+                renderDrawer();
+              },
+            },
+          })
+        );
+        return;
+      }
+
+      // Tab 'dress': Đổi thú cưng + 8 phụ kiện + 4 khung cảnh phòng
+      const speciesRow = el('div', { class: 'dress-row' }, rewards.pets.map((pt) =>
+        el('button', {
+          class: 'dress-chip' + (pt.id === pet.type ? ' active' : ''),
+          text: `${pt.icon} ${pt.name}`,
           on: {
             click: async () => {
-              if (!owned) { sfx.wrong(); speak('Bé mở rương kho báu để nhận phụ kiện xinh này nha!'); return; }
               sfx.sparkle();
-              p.pet.accessory = a.id;
+              pet.type = pt.id;
+              pet.name = pt.name;
               await store.saveProfile(p);
-              showPet();
+              renderCharacter();
+              refreshMetersAndBadges();
+              renderDrawer();
+              speak(pt.voice);
+            },
+          },
+        })
+      ));
+
+      const accRow = el('div', { class: 'dress-row' }, [
+        el('button', {
+          class: 'dress-chip' + (!pet.accessory ? ' active' : ''),
+          text: '✖ Tháo',
+          on: { click: async () => { sfx.tap(); pet.accessory = ''; await store.saveProfile(p); renderCharacter(); renderDrawer(); } },
+        }),
+        ...rewards.petAccessories.map((a) => {
+          const owned = pet.unlockedAcc.includes(a.id);
+          return el('button', {
+            class: 'dress-chip' + (pet.accessory === a.id ? ' active' : '') + (!owned ? ' locked' : ''),
+            text: owned ? `${a.emoji} ${a.name}` : `🔒 ${a.emoji} ${a.costStars}⭐`,
+            on: {
+              click: async () => {
+                if (owned) {
+                  sfx.sparkle();
+                  pet.accessory = a.id;
+                  await store.saveProfile(p);
+                  hopPet('happy');
+                  renderDrawer();
+                  speak(`Đeo ${a.name} vào xinh quá đi!`);
+                } else if (p.stars >= a.costStars) {
+                  p.stars -= a.costStars;
+                  pet.unlockedAcc.push(a.id);
+                  pet.accessory = a.id;
+                  await store.saveProfile(p);
+                  sfx.gift();
+                  confetti(28);
+                  hopPet('happy');
+                  refreshMetersAndBadges();
+                  renderDrawer();
+                  speak(`Hoan hô! Bé đã mở khóa ${a.name} cho ${pet.name}!`);
+                } else {
+                  sfx.wrong();
+                  speak(`Cần ${a.costStars} ngôi sao để đổi ${a.name}. Bé chơi thêm để kiếm sao nha!`);
+                }
+              },
+            },
+          });
+        }),
+      ]);
+
+      const roomRow = el('div', { class: 'dress-row' }, rewards.petRooms.map((rm) => {
+        const owned = pet.unlockedRooms.includes(rm.id);
+        return el('button', {
+          class: 'dress-chip' + (pet.room === rm.id ? ' active' : '') + (!owned ? ' locked' : ''),
+          text: owned ? `${rm.emoji} ${rm.name}` : `🔒 ${rm.emoji} ${rm.costStars}⭐`,
+          on: {
+            click: async () => {
+              if (owned) {
+                sfx.sparkle();
+                pet.room = rm.id;
+                await store.saveProfile(p);
+                showPet('dress');
+              } else if (p.stars >= rm.costStars) {
+                p.stars -= rm.costStars;
+                pet.unlockedRooms.push(rm.id);
+                pet.room = rm.id;
+                await store.saveProfile(p);
+                sfx.gift();
+                confetti(30);
+                speak(`Đổi sang phòng ${rm.name} đẹp lung linh luôn!`);
+                showPet('dress');
+              } else {
+                sfx.wrong();
+                speak(`Cần ${rm.costStars} ngôi sao để mở khóa phòng ${rm.name} nha!`);
+              }
             },
           },
         });
-      }),
-    ]);
+      }));
 
-    const panel = el('div', { class: 'pet-panel' }, [
-      el('div', { class: 'pet-stats' }, [
-        meter('😊 Vui vẻ', p.pet.happy, '#ff7aa2'),
-        meter('🍎 No bụng', p.pet.hunger, '#ffca3a'),
-        meter('🫧 Sạch sẽ', p.pet.clean, '#4ea8ff'),
-      ]),
-      el('div', { class: 'pet-actions' }, [
-        el('button', { class: 'big-btn yellow pet-act', text: `🍎 Cho ăn (${p.pet.food})`, on: { click: () => doCare('feed') } }),
-        el('button', { class: 'big-btn blue pet-act', text: '🎾 Chơi đùa', on: { click: () => doCare('play') } }),
-        el('button', { class: 'big-btn green pet-act', text: '🛁 Tắm mát', on: { click: () => doCare('wash') } }),
-      ]),
-      accRow,
-    ]);
+      drawer.append(
+        el('div', { class: 'dress-group' }, [el('div', { class: 'dress-lbl', text: '🐾 Chọn bạn thú cưng:' }), speciesRow]),
+        el('div', { class: 'dress-group' }, [el('div', { class: 'dress-lbl', text: '👑 Phụ kiện (đổi bằng ⭐ sao):' }), accRow]),
+        el('div', { class: 'dress-group' }, [el('div', { class: 'dress-lbl', text: '🏡 Trang trí phòng:' }), roomRow])
+      );
+    }
 
-    mount(el('div', { class: 'screen gm-screen' }, [
-      topHeader(`Chăm sóc bạn ${p.pet.name} lớn thật nhanh nha!`),
-      switchRow,
-      el('div', { class: 'gm-scroll' }, [el('div', { class: 'pet-layout' }, [room, panel])]),
+    const panel = el('div', { class: 'pet-panel-pro' }, [statsGrid, tabBar, drawer]);
+
+    mount(el('div', { class: 'screen gm-screen pet-screen' }, [
+      topHeader(`Chào mừng bé đến nhà của ${pet.name}! Chạm vào bạn ấy để cưng nựng nha!`, [foodBadge, starBadge]),
+      el('div', { class: 'pet-layout-pro' }, [room, panel]),
     ]));
+
+    renderCharacter();
+    refreshMetersAndBadges();
+    renderTabs();
+    renderDrawer();
+    if (petTab === 'bath') startBathSession();
+    if (petTab === 'play') startBallGame();
   }
 
-  /* ==================== 4. DANH HIỆU & QUÀ ĐIỂM DANH 7 NGÀY ==================== */
-  function showTitlesAndGifts() {
-    const p = store.profile();
-    const canClaim = store.canDailyCheckin();
-    const curStreak = p.checkin.streak % 7;
-
-    const daysStrip = el('div', { class: 'checkin-strip' }, rewards.dailyGifts.map((g, i) => {
-      const done = i < curStreak;
-      const isToday = canClaim && i === curStreak;
-      return el('div', { class: 'day-box' + (done ? ' done' : '') + (isToday ? ' today' : '') }, [
-        el('div', { class: 'day-num', text: `Ngày ${g.day}` }),
-        el('div', { class: 'day-em', text: done ? '✅' : isToday ? '🎁' : '🎀' }),
-        el('div', { class: 'day-lb', text: g.label }),
-      ]);
-    }));
-
-    const claimBtn = el('button', {
-      class: 'big-btn ' + (canClaim ? 'yellow gift-pulse' : 'green'),
-      text: canClaim ? `🎁 Nhận quà Ngày ${curStreak + 1}` : '✅ Hôm nay bé đã nhận quà rồi!',
-      on: {
-        click: async () => {
-          if (!canClaim) { sfx.tap(); speak('Hôm nay bé nhận quà rồi, mai quay lại nhận tiếp nha!'); return; }
-          const g = rewards.dailyGifts[curStreak];
-          p.checkin.lastDate = todayStr();
-          p.checkin.streak++;
-          p.stars += g.stars || 0;
-          p.pet.food += g.food || 0;
-          p.treasure.keys += g.keys || 0;
-          store.checkTitles();
-          await store.saveProfile(p);
-          sfx.gift();
-          confetti(44);
-          speak('Hoan hô! Bé đã nhận quà điểm danh hôm nay rồi!');
-          showTitlesAndGifts();
-        },
-      },
-    });
-
-    const titlesGrid = el('div', { class: 'titles-grid' }, rewards.titles.map((t) => {
-      const owned = p.titles.unlocked.includes(t.id);
-      const active = p.titles.active === t.id;
-      return el('button', {
-        class: 'title-card' + (active ? ' active' : owned ? ' owned' : ' locked'),
-        on: {
-          click: async () => {
-            if (!owned) { sfx.tap(); speak(`Để mở danh hiệu ${t.name}, bé hãy ${t.desc}`); return; }
-            sfx.sparkle();
-            p.titles.active = t.id;
-            await store.saveProfile(p);
-            speak(`Bé đang đeo danh hiệu ${t.name}!`);
-            showTitlesAndGifts();
-          },
-        },
-      }, [
-        el('div', { class: 'title-ic', text: t.icon }),
-        el('div', { class: 'title-nm', text: t.name }),
-        el('div', { class: 'title-ds', text: t.desc }),
-        el('div', { class: 'title-lock-txt', text: active ? '⭐ Đang đeo' : owned ? 'Chạm để đeo' : '🔒 Chưa mở' }),
-      ]);
-    }));
-
-    mount(el('div', { class: 'screen gm-screen' }, [
-      topHeader('Điểm danh mỗi ngày để nhận quà và đeo danh hiệu thật oai nha!'),
-      el('div', { class: 'gm-scroll gm-sections' }, [
-        el('div', { class: 'gm-box' }, [el('h3', { text: '🎁 Quà điểm danh 7 ngày' }), daysStrip, claimBtn]),
-        el('div', { class: 'gm-box' }, [el('h3', { text: '👑 Bộ sưu tập Danh hiệu' }), titlesGrid]),
-      ]),
-    ]));
-  }
-
-  /* ==================== 5. ALBUM STICKER ==================== */
+  /* ==================== 2. ALBUM STICKER ==================== */
   function showAlbum(autoPromptGift = false) {
     const p = store.profile();
     const gifts = store.availableGifts();
@@ -448,7 +671,7 @@ export function createGamification({ rewards, nav }) {
     if (autoPromptGift && gifts > 0) openGiftModal();
   }
 
-  /* ==================== 6. PHÒNG TRANH CỦA BÉ (IndexedDB) ==================== */
+  /* ==================== 3. PHÒNG TRANH CỦA BÉ (IndexedDB) ==================== */
   async function showGallery() {
     const listWrap = el('div', { class: 'gm-scroll' }, [
       el('div', { class: 'gm-box', text: 'Đang mở Phòng Tranh của bé...' }),
@@ -497,5 +720,5 @@ export function createGamification({ rewards, nav }) {
     listWrap.append(grid);
   }
 
-  return { showQuests, showTreasureMap, showPet, showTitlesAndGifts, showAlbum, showGallery };
+  return { showPet, showAlbum, showGallery };
 }

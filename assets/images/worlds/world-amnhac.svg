@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 240">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#c9f7ee"/><stop offset="100%" stop-color="#effefb"/></linearGradient>
+  </defs>
+  <rect width="400" height="240" fill="url(#sky)"/>
+  <!-- Smiling Earth & Saturn -->
+  <g transform="translate(70,62)">
+    <circle r="34" fill="#4ea8ff" stroke="#5a4636" stroke-width="3.5"/>
+    <path d="M-20 -10 Q-4 -20 6 -6 Q16 8 -6 16 Q-24 12 -20 -10 Z" fill="#6ee787"/>
+    <path d="M10 -18 Q24 -12 22 6 Q10 12 10 -18 Z" fill="#6ee787"/>
+    <circle cx="-9" cy="-2" r="3.5" fill="#5a4636"/><circle cx="9" cy="-2" r="3.5" fill="#5a4636"/>
+    <path d="M-6 8 Q0 14 6 8" fill="none" stroke="#5a4636" stroke-width="3" stroke-linecap="round"/>
+  </g>
+  <g transform="translate(328,58)">
+    <ellipse rx="42" ry="12" fill="none" stroke="#ffca3a" stroke-width="7" transform="rotate(-18)"/>
+    <circle r="22" fill="#ff924c" stroke="#5a4636" stroke-width="3.5"/>
+  </g>
+  <!-- Floating Notes -->
+  <text x="150" y="66" font-size="34">🎵</text>
+  <text x="218" y="54" font-size="38">🎶</text>
+  <!-- Rainbow Xylophone -->
+  <g transform="translate(56,112)">
+    <rect x="6" y="42" width="276" height="14" rx="7" fill="#d9a066" stroke="#5a4636" stroke-width="3.5"/>
+    <rect x="16" y="8"  width="34" height="96" rx="12" fill="#ff595e" stroke="#5a4636" stroke-width="3.5"/>
+    <rect x="58" y="13" width="34" height="86" rx="12" fill="#ff924c" stroke="#5a4636" stroke-width="3.5"/>
+    <rect x="100" y="18" width="34" height="76" rx="12" fill="#ffca3a" stroke="#5a4636" stroke-width="3.5"/>
+    <rect x="142" y="23" width="34" height="66" rx="12" fill="#52c468" stroke="#5a4636" stroke-width="3.5"/>
+    <rect x="184" y="28" width="34" height="56" rx="12" fill="#3b9eff" stroke="#5a4636" stroke-width="3.5"/>
+    <rect x="226" y="33" width="34" height="46" rx="12" fill="#9b72ff" stroke="#5a4636" stroke-width="3.5"/>
+    <!-- Glossy dots -->
+    <g fill="#ffffff" opacity="0.85">
+      <circle cx="33" cy="22" r="4"/><circle cx="75" cy="26" r="4"/><circle cx="117" cy="30" r="4"/>
+      <circle cx="159" cy="34" r="4"/><circle cx="201" cy="38" r="4"/><circle cx="243" cy="43" r="4"/>
+    </g>
+  </g>
+</svg>

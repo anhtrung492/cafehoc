@@ -31,49 +31,40 @@
     { "id": "space", "name": "Vũ trụ", "icon": "🚀" }
   ],
   "pets": [
-    { "id": "owl",  "name": "Cú Bông",   "stages": ["🥚", "🐣", "🦉", "🦉"], "color": "#ffb703" },
-    { "id": "cat",  "name": "Mèo Kem",   "stages": ["🐱", "😺", "😸", "😻"], "color": "#ff8fab" },
-    { "id": "dog",  "name": "Cún Mochi", "stages": ["🐶", "🐕", "🐕", "🦮"], "color": "#6ec6ff" },
-    { "id": "dino", "name": "Rồng Cốm",  "stages": ["🥚", "🦖", "🦕", "🐉"], "color": "#7bd389" }
+    { "id": "owl",   "name": "Cú Bông",   "icon": "🦉", "color": "#ffba49", "body": "#f5c28b", "belly": "#fff3db", "accent": "#7ab8f5", "voice": "Cú Bông thích học cùng bé lắm!" },
+    { "id": "cat",   "name": "Mèo Kem",   "icon": "🐱", "color": "#ff8fab", "body": "#ffd1dc", "belly": "#fff7fa", "accent": "#ff7aa2", "voice": "Meo meo! Mèo Kem thương bé nhiều lắm!" },
+    { "id": "dog",   "name": "Cún Mochi", "icon": "🐶", "color": "#6ec6ff", "body": "#f4c99b", "belly": "#fff6e9", "accent": "#d98b4c", "voice": "Gâu gâu! Cún Mochi thích chơi tung bóng cùng bé!" },
+    { "id": "bunny", "name": "Thỏ Bông",  "icon": "🐰", "color": "#b794f6", "body": "#f8f4ff", "belly": "#ffffff", "accent": "#ffb3cc", "voice": "Thỏ Bông nhảy tưng tưng mừng bé tới chơi!" },
+    { "id": "dino",  "name": "Rồng Cốm",  "icon": "🦖", "color": "#5cd68d", "body": "#8ae5a6", "belly": "#eefce9", "accent": "#ffca3a", "voice": "Rồng Cốm ngoan lắm, bé cho Rồng ăn nha!" }
+  ],
+  "petStages": [
+    { "minLv": 1, "title": "Bé Xíu",     "scale": 0.86 },
+    { "minLv": 2, "title": "Tinh Nghịch","scale": 0.94 },
+    { "minLv": 4, "title": "Đáng Yêu",   "scale": 1.00 },
+    { "minLv": 6, "title": "Thông Minh", "scale": 1.06 },
+    { "minLv": 8, "title": "Siêu Sao",   "scale": 1.12 }
+  ],
+  "petFoods": [
+    { "id": "apple",      "emoji": "🍎", "name": "Táo giòn",    "costFood": 1, "costStars": 0, "hunger": 22, "happy": 8,  "energy": 4,  "xp": 15, "say": "Nhoàm nhoàm! Táo đỏ giòn ngọt quá!" },
+    { "id": "carrot",     "emoji": "🥕", "name": "Cà rốt",      "costFood": 1, "costStars": 0, "hunger": 24, "happy": 6,  "energy": 6,  "xp": 15, "say": "Rốp rốp! Cà rốt tươi ngon quá đi!" },
+    { "id": "milk",       "emoji": "🥛", "name": "Sữa ấm",      "costFood": 1, "costStars": 0, "hunger": 16, "happy": 10, "energy": 20, "xp": 18, "say": "Ực ực! Ly sữa ấm giúp bé khỏe re!" },
+    { "id": "strawberry", "emoji": "🍓", "name": "Dâu tây",     "costFood": 1, "costStars": 0, "hunger": 18, "happy": 20, "energy": 6,  "xp": 20, "say": "Ngọt lịm luôn! Cảm ơn bé cho dâu tây nha!" },
+    { "id": "cake",       "emoji": "🎂", "name": "Bánh kem",    "costFood": 0, "costStars": 3, "hunger": 45, "happy": 35, "energy": 25, "xp": 45, "say": "Oa! Bánh kem siêu ngon, thú cưng lớn nhanh quá!" }
   ],
   "petAccessories": [
-    { "id": "crown",   "emoji": "👑", "name": "Vương miện vàng" },
-    { "id": "bow",     "emoji": "🎀", "name": "Nơ hồng xinh" },
-    { "id": "glasses", "emoji": "🕶️", "name": "Kính siêu ngầu" },
-    { "id": "hat",     "emoji": "🎩", "name": "Mũ ảo thuật" },
-    { "id": "scarf",   "emoji": "🧣", "name": "Khăn len ấm" },
-    { "id": "wings",   "emoji": "🦋", "name": "Cánh tiên" }
+    { "id": "bow",     "emoji": "🎀", "name": "Nơ hồng",       "costStars": 0,  "slot": "head" },
+    { "id": "glasses", "emoji": "🕶️", "name": "Kính siêu ngầu","costStars": 5,  "slot": "eyes" },
+    { "id": "flower",  "emoji": "🌸", "name": "Hoa xinh",      "costStars": 8,  "slot": "head" },
+    { "id": "scarf",   "emoji": "🧣", "name": "Khăn len ấm",   "costStars": 10, "slot": "neck" },
+    { "id": "hat",     "emoji": "🎩", "name": "Mũ ảo thuật",   "costStars": 14, "slot": "head" },
+    { "id": "headset", "emoji": "🎧", "name": "Tai nghe nhạc", "costStars": 18, "slot": "head" },
+    { "id": "wings",   "emoji": "🦋", "name": "Cánh tiên",     "costStars": 22, "slot": "back" },
+    { "id": "crown",   "emoji": "👑", "name": "Vương miện",    "costStars": 28, "slot": "head" }
   ],
-  "treasureStops": [
-    { "id": "tr1",  "name": "Đảo Dừa Xanh",      "icon": "🌴", "needStars": 3,   "reward": { "stars": 2, "food": 3, "acc": "bow",     "label": "+2 ⭐ · +3 🍎 · Nơ hồng 🎀" } },
-    { "id": "tr2",  "name": "Suối Ngọc Bích",    "icon": "💧", "needStars": 9,   "reward": { "stars": 3, "food": 3,                  "label": "+3 ⭐ · +3 🍎 Thức ăn" } },
-    { "id": "tr3",  "name": "Cầu Vồng Bảy Sắc",  "icon": "🌈", "needStars": 15,  "reward": { "stars": 3, "food": 3, "acc": "glasses", "label": "+3 ⭐ · +3 🍎 · Kính ngầu 🕶️" } },
-    { "id": "tr4",  "name": "Rừng Thần Tiên",    "icon": "🍄", "needStars": 24,  "reward": { "stars": 4, "food": 4,                  "label": "+4 ⭐ · +4 🍎 Thức ăn" } },
-    { "id": "tr5",  "name": "Vịnh Sao Biển",     "icon": "🐚", "needStars": 33,  "reward": { "stars": 4, "food": 4, "acc": "scarf",   "label": "+4 ⭐ · +4 🍎 · Khăn len 🧣" } },
-    { "id": "tr6",  "name": "Hang Đá Quý",       "icon": "💎", "needStars": 45,  "reward": { "stars": 5, "food": 5,                  "label": "+5 ⭐ · +5 🍎 Thức ăn" } },
-    { "id": "tr7",  "name": "Đỉnh Mây Trắng",    "icon": "☁️", "needStars": 60,  "reward": { "stars": 5, "food": 5, "acc": "hat",     "label": "+5 ⭐ · +5 🍎 · Mũ ảo thuật 🎩" } },
-    { "id": "tr8",  "name": "Thung Lũng Bướm",   "icon": "🦋", "needStars": 80,  "reward": { "stars": 6, "food": 6, "acc": "wings",   "label": "+6 ⭐ · +6 🍎 · Cánh tiên 🦋" } },
-    { "id": "tr9",  "name": "Kho Báu Hoàng Gia", "icon": "👑", "needStars": 100, "reward": { "stars": 12,"food": 10,"acc": "crown",   "label": "+12 ⭐ · +10 🍎 · Vương miện 👑" } }
-  ],
-  "dailyGifts": [
-    { "day": 1, "stars": 3,  "food": 2, "label": "+3 ⭐ · +2 🍎" },
-    { "day": 2, "stars": 4,  "food": 2, "label": "+4 ⭐ · +2 🍎" },
-    { "day": 3, "stars": 4,  "food": 3, "keys": 1, "label": "+4 ⭐ · +1 🔑" },
-    { "day": 4, "stars": 5,  "food": 3, "label": "+5 ⭐ · +3 🍎" },
-    { "day": 5, "stars": 6,  "food": 4, "label": "+6 ⭐ · +4 🍎" },
-    { "day": 6, "stars": 7,  "food": 4, "keys": 1, "label": "+7 ⭐ · +1 🔑" },
-    { "day": 7, "stars": 10, "food": 6, "keys": 2, "label": "+10 ⭐ · +2 🔑" }
-  ],
-  "titles": [
-    { "id": "mam-non",    "icon": "🌱", "name": "Bé Ngoan Chăm Chỉ",   "desc": "Bắt đầu hành trình EduGame!", "rule": "always" },
-    { "id": "sao-ti-hon", "icon": "⭐", "name": "Ngôi Sao Tí Hon",     "desc": "Đạt 10 ngôi sao",             "rule": "stars", "val": 10 },
-    { "id": "hoa-si",     "icon": "🎨", "name": "Họa Sĩ Cầu Vồng",     "desc": "Chơi 3 trò Màu sắc / Vẽ tranh","rule": "world", "worlds": ["mausac", "vandong"], "val": 3 },
-    { "id": "sieu-dem",   "icon": "🔢", "name": "Siêu Sao Đếm Số",     "desc": "Chơi 3 trò Đếm số",           "rule": "world", "worlds": ["demso"], "val": 3 },
-    { "id": "chu-cai",    "icon": "🔤", "name": "Thần Đồng Chữ Cái",   "desc": "Chơi 3 trò Chữ cái",          "rule": "world", "worlds": ["chucai"], "val": 3 },
-    { "id": "yeu-thu",    "icon": "🦁", "name": "Bạn Của Muôn Loài",   "desc": "Chơi 3 trò Động vật",         "rule": "world", "worlds": ["dongvat"], "val": 3 },
-    { "id": "tham-tu",    "icon": "🧠", "name": "Thám Tử Nhí Tài Ba",  "desc": "Chơi 4 trò Logic & Quan sát", "rule": "world", "worlds": ["logic", "quansat", "trinho"], "val": 4 },
-    { "id": "nhac-si",    "icon": "🎵", "name": "Nhạc Sĩ Tí Hon",      "desc": "Chơi 3 trò Âm nhạc & Thế giới","rule": "world", "worlds": ["amnhac"], "val": 3 },
-    { "id": "thu-cung",   "icon": "🐾", "name": "Người Bạn Thú Cưng",  "desc": "Nuôi thú cưng lên Cấp 3",     "rule": "petLv", "val": 3 },
-    { "id": "huyen-thoai","icon": "👑", "name": "Huyền Thoại EduGame", "desc": "Đạt 60 sao hoặc mở 5 rương",  "rule": "legend" }
+  "petRooms": [
+    { "id": "meadow", "emoji": "🌻", "name": "Đồng cỏ nắng", "costStars": 0,  "bg": "linear-gradient(180deg, #cceeff 0%, #eaf9ff 58%, #b9f09f 58%, #8ee07b 100%)" },
+    { "id": "beach",  "emoji": "🏖️", "name": "Bãi biển xanh","costStars": 6,  "bg": "linear-gradient(180deg, #bfeaff 0%, #6dd0ff 56%, #ffe6a7 56%, #f9d483 100%)" },
+    { "id": "cloud",  "emoji": "☁️", "name": "Lâu đài mây",  "costStars": 12, "bg": "linear-gradient(180deg, #ffd8ec 0%, #e7dcff 55%, #ffffff 55%, #f2f7ff 100%)" },
+    { "id": "space",  "emoji": "🚀", "name": "Vũ trụ sao",   "costStars": 18, "bg": "linear-gradient(180deg, #2d2666 0%, #4b3d8f 62%, #6d59b8 100%)" }
   ]
 }

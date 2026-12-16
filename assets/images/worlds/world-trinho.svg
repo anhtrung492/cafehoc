@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 240">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#ffd9ec"/><stop offset="100%" stop-color="#fff4fa"/></linearGradient>
+  </defs>
+  <rect width="400" height="240" fill="url(#sky)"/>
+  <!-- Back Card Left -->
+  <g transform="translate(52,58) rotate(-10)">
+    <rect width="88" height="118" rx="20" fill="#ffca3a" stroke="#5a4636" stroke-width="4.5"/>
+    <rect x="10" y="10" width="68" height="98" rx="13" fill="#fff5cc"/>
+    <text x="44" y="74" text-anchor="middle" font-size="44">❓</text>
+  </g>
+  <!-- Matched Card 1 -->
+  <g transform="translate(116,38) rotate(-5)">
+    <rect width="94" height="126" rx="22" fill="#ffffff" stroke="#ff7aa2" stroke-width="5"/>
+    <polygon points="47,30 56,52 80,52 60,66 67,89 47,75 27,89 34,66 14,52 38,52" fill="#ffca3a" stroke="#5a4636" stroke-width="3.5" stroke-linejoin="round"/>
+  </g>
+  <!-- Matched Card 2 -->
+  <g transform="translate(194,42) rotate(6)">
+    <rect width="94" height="126" rx="22" fill="#ffffff" stroke="#ff7aa2" stroke-width="5"/>
+    <polygon points="47,30 56,52 80,52 60,66 67,89 47,75 27,89 34,66 14,52 38,52" fill="#ffca3a" stroke="#5a4636" stroke-width="3.5" stroke-linejoin="round"/>
+  </g>
+  <!-- Back Card Right -->
+  <g transform="translate(274,64) rotate(12)">
+    <rect width="86" height="116" rx="20" fill="#9b72ff" stroke="#5a4636" stroke-width="4.5"/>
+    <rect x="10" y="10" width="66" height="96" rx="13" fill="#ede4ff"/>
+    <text x="43" y="72" text-anchor="middle" font-size="40">⭐</text>
+  </g>
+  <!-- Matching Sparkle Ribbon -->
+  <path d="M162 28 Q200 10 242 28" fill="none" stroke="#ff5c8a" stroke-width="5" stroke-dasharray="8 6" stroke-linecap="round"/>
+  <text x="188" y="218" font-size="26">✨💖✨</text>
+</svg>

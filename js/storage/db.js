@@ -1,7 +1,7 @@
 /* =========================================================
    EduGame – LƯU TRỮ CỤC BỘ: IndexedDB + LocalStorage (ES Module)
    Stores trong IndexedDB 'EduGameDB':
-     - profiles    : hồ sơ các bé, sao, tiến độ, thú cưng, kho báu, danh hiệu
+     - profiles    : hồ sơ các bé, sao, tiến độ học, thú cưng nâng cao, album
      - artworks    : tranh vẽ Canvas 2D bé đã lưu (Phòng Tranh của Bé)
      - playHistory : lịch sử lượt chơi cho Khu Phụ Huynh
    LocalStorage ('edugame.prefs.v1'):
@@ -28,6 +28,27 @@ const DEFAULT_SETTINGS = {
   dailyLimitMinutes: 35,
 };
 
+function makeDefaultPet() {
+  return {
+    type: 'owl',
+    name: 'Cú Bông',
+    level: 1,
+    xp: 0,
+    food: 6,
+    happy: 88,
+    hunger: 82,
+    clean: 86,
+    energy: 90,
+    accessory: 'bow',
+    unlockedAcc: ['bow'],
+    room: 'meadow',
+    unlockedRooms: ['meadow'],
+    sleeping: false,
+    lastCareAt: Date.now(),
+    careStats: { feeds: 0, baths: 0, plays: 0, naps: 0 },
+  };
+}
+
 function makeProfile(name = 'Bé Bông', avatar = '🐣', age = 'age3') {
   return {
     id: 'p_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 6),
@@ -41,40 +62,33 @@ function makeProfile(name = 'Bé Bông', avatar = '🐣', age = 'age3') {
     letters: {},
     numbers: {},
     dailyPlay: { date: todayStr(), minutes: 0 },
-    pet: { type: 'owl', name: 'Cú Bông', level: 1, xp: 0, food: 3, happy: 88, hunger: 82, clean: 86, accessory: '', unlockedAcc: [] },
-    quests: { date: todayStr(), todayPlays: 0, todayWorlds: [], todayPetCare: 0, claimedDaily: [], claimedMilestones: [] },
-    treasure: { opened: [], keys: 1 },
-    titles: { active: 'mam-non', unlocked: ['mam-non'] },
-    checkin: { lastDate: '', streak: 0 },
+    pet: makeDefaultPet(),
   };
 }
 
 function normalizeProfile(raw) {
   const base = makeProfile(raw?.name, raw?.avatar, raw?.age);
-  const p = Object.assign(base, raw || {});
-  if (!['age3', 'age4', 'age5'].includes(p.age)) p.age = 'age3';
-  p.stickers = Array.isArray(p.stickers) ? p.stickers : [];
-  p.album = Object.assign({ scene: 'meadow', placed: [] }, p.album);
+  const p = {
+    id: raw?.id || base.id,
+    name: raw?.name || base.name,
+    avatar: raw?.avatar || base.avatar,
+    age: ['age3', 'age4', 'age5'].includes(raw?.age) ? raw.age : 'age3',
+    stars: Number(raw?.stars) || 0,
+    stickers: Array.isArray(raw?.stickers) ? raw.stickers : [],
+    album: Object.assign({ scene: 'meadow', placed: [] }, raw?.album || {}),
+    games: raw?.games || {},
+    letters: raw?.letters || {},
+    numbers: raw?.numbers || {},
+    dailyPlay: raw?.dailyPlay && raw.dailyPlay.date === todayStr() ? raw.dailyPlay : { date: todayStr(), minutes: 0 },
+    pet: Object.assign(makeDefaultPet(), raw?.pet || {}),
+  };
   p.album.placed = Array.isArray(p.album.placed) ? p.album.placed : [];
-  p.games = p.games || {};
-  p.letters = p.letters || {};
-  p.numbers = p.numbers || {};
-  const today = todayStr();
-  if (!p.dailyPlay || p.dailyPlay.date !== today) p.dailyPlay = { date: today, minutes: 0 };
-  p.pet = Object.assign(base.pet, p.pet || {});
-  p.pet.unlockedAcc = Array.isArray(p.pet.unlockedAcc) ? p.pet.unlockedAcc : [];
-  p.quests = Object.assign(base.quests, p.quests || {});
-  if (p.quests.date !== today) {
-    p.quests = { ...p.quests, date: today, todayPlays: 0, todayWorlds: [], todayPetCare: 0, claimedDaily: [] };
-  }
-  p.quests.todayWorlds = Array.isArray(p.quests.todayWorlds) ? p.quests.todayWorlds : [];
-  p.quests.claimedDaily = Array.isArray(p.quests.claimedDaily) ? p.quests.claimedDaily : [];
-  p.quests.claimedMilestones = Array.isArray(p.quests.claimedMilestones) ? p.quests.claimedMilestones : [];
-  p.treasure = Object.assign(base.treasure, p.treasure || {});
-  p.treasure.opened = Array.isArray(p.treasure.opened) ? p.treasure.opened : [];
-  p.titles = Object.assign(base.titles, p.titles || {});
-  p.titles.unlocked = Array.isArray(p.titles.unlocked) && p.titles.unlocked.length ? p.titles.unlocked : ['mam-non'];
-  p.checkin = Object.assign(base.checkin, p.checkin || {});
+  p.pet.unlockedAcc = Array.isArray(p.pet.unlockedAcc) ? Array.from(new Set(['bow', ...p.pet.unlockedAcc])) : ['bow'];
+  p.pet.unlockedRooms = Array.isArray(p.pet.unlockedRooms) ? Array.from(new Set(['meadow', ...p.pet.unlockedRooms])) : ['meadow'];
+  p.pet.careStats = Object.assign({ feeds: 0, baths: 0, plays: 0, naps: 0 }, p.pet.careStats || {});
+  p.pet.energy = typeof p.pet.energy === 'number' ? p.pet.energy : 90;
+  p.pet.room = p.pet.room || 'meadow';
+  p.pet.lastCareAt = p.pet.lastCareAt || Date.now();
   return p;
 }
 
@@ -158,7 +172,6 @@ export class EduStore {
     if (Array.isArray(loaded) && loaded.length) {
       this.profiles = loaded.map(normalizeProfile);
     } else {
-      // Dự phòng nếu môi trường không hỗ trợ IndexedDB hoặc lần chạy đầu tiên
       const fallback = this._loadFallbackProfiles();
       this.profiles = fallback.length ? fallback.map(normalizeProfile) : [makeProfile('Bé Bông', '🐣', 'age3')];
       await this.saveAllProfiles();
@@ -199,9 +212,6 @@ export class EduStore {
     const p = this.profiles.find((x) => x.id === this.settings.activeProfileId) || this.profiles[0];
     const today = todayStr();
     if (p.dailyPlay.date !== today) p.dailyPlay = { date: today, minutes: 0 };
-    if (p.quests.date !== today) {
-      p.quests = { ...p.quests, date: today, todayPlays: 0, todayWorlds: [], todayPetCare: 0, claimedDaily: [] };
-    }
     return p;
   }
 
@@ -248,61 +258,63 @@ export class EduStore {
     await this.saveProfile(fresh);
   }
 
-  /* ---------------- Tiến độ trò chơi, chữ cái, số, thú cưng ---------------- */
-  countWorldPlays(p, worldId) {
-    if (!this.catalog) return 0;
-    return this.catalog.games.filter((g) => g.world === worldId && p.games[g.id]?.plays > 0).length;
+  /* ---------------- Thú cưng ảo nâng cao ---------------- */
+  petDef(type = this.profile().pet.type) {
+    const list = this.rewards?.pets || [];
+    return list.find((x) => x.id === type) || list[0] || { id: 'owl', name: 'Cú Bông', icon: '🦉', color: '#ffba49', body: '#f5c28b', belly: '#fff3db', accent: '#7ab8f5' };
   }
 
-  totalPlaysCount(p = this.profile()) {
-    return Object.values(p.games).reduce((s, g) => s + (g.plays || 0), 0);
+  petStage(level = this.profile().pet.level) {
+    const stages = this.rewards?.petStages || [{ minLv: 1, title: 'Bé Xíu', scale: 0.9 }];
+    let cur = stages[0];
+    for (const s of stages) if (level >= s.minLv) cur = s;
+    return cur;
+  }
+
+  petNeedXp(level = this.profile().pet.level) {
+    return 40 + (level - 1) * 15;
   }
 
   addPetXp(xp) {
     const p = this.profile();
     p.pet.xp += xp;
     let leveled = false;
-    while (p.pet.xp >= 50 && p.pet.level < 10) {
-      p.pet.xp -= 50;
+    while (p.pet.xp >= this.petNeedXp(p.pet.level) && p.pet.level < 12) {
+      p.pet.xp -= this.petNeedXp(p.pet.level);
       p.pet.level++;
       leveled = true;
     }
     return leveled;
   }
 
-  checkTitles() {
+  /** Giảm nhẹ chỉ số theo thời gian thực để thú cưng luôn sống động */
+  refreshPetStats() {
     const p = this.profile();
-    const unlocked = [];
-    (this.rewards?.titles || []).forEach((t) => {
-      if (p.titles.unlocked.includes(t.id)) return;
-      let ok = false;
-      if (t.rule === 'always') ok = true;
-      else if (t.rule === 'stars') ok = p.stars >= t.val;
-      else if (t.rule === 'petLv') ok = p.pet.level >= t.val;
-      else if (t.rule === 'world') ok = t.worlds.reduce((s, w) => s + this.countWorldPlays(p, w), 0) >= t.val;
-      else if (t.rule === 'legend') ok = p.stars >= 60 || p.treasure.opened.length >= 5;
-      if (ok) {
-        p.titles.unlocked.push(t.id);
-        unlocked.push(t);
-      }
-    });
-    return unlocked;
+    const now = Date.now();
+    const mins = Math.floor((now - (p.pet.lastCareAt || now)) / 60000);
+    if (mins < 5) return false;
+    const steps = Math.min(20, Math.floor(mins / 5));
+    if (p.pet.sleeping) {
+      p.pet.energy = Math.min(100, p.pet.energy + steps * 6);
+      p.pet.hunger = Math.max(25, p.pet.hunger - steps * 2);
+      if (p.pet.energy >= 100) p.pet.sleeping = false;
+    } else {
+      p.pet.hunger = Math.max(20, p.pet.hunger - steps * 2);
+      p.pet.happy = Math.max(25, p.pet.happy - steps * 1);
+      p.pet.clean = Math.max(25, p.pet.clean - steps * 1);
+      p.pet.energy = Math.max(20, p.pet.energy - steps * 1);
+    }
+    p.pet.lastCareAt = now;
+    this.saveProfile(p);
+    return true;
   }
 
-  activeTitleObj() {
-    const p = this.profile();
-    const list = this.rewards?.titles || [];
-    return list.find((t) => t.id === p.titles.active) || list[0] || { icon: '🌱', name: 'Bé Ngoan Chăm Chỉ' };
+  petNeedsAttention() {
+    const pet = this.profile().pet;
+    return pet.hunger < 55 || pet.clean < 55 || pet.energy < 50 || pet.happy < 55;
   }
 
-  petStageEmoji() {
-    const p = this.profile();
-    const def = (this.rewards?.pets || []).find((x) => x.id === p.pet.type) || (this.rewards?.pets || [])[0];
-    if (!def) return '🦉';
-    const idx = p.pet.level >= 5 ? 3 : p.pet.level >= 3 ? 2 : p.pet.level >= 2 ? 1 : 0;
-    return def.stages[idx];
-  }
-
+  /* ---------------- Tiến độ trò chơi, chữ cái, số ---------------- */
   async finishGame(gameMeta, stars = 3) {
     const p = this.profile();
     const g = p.games[gameMeta.id] || { plays: 0, stars: 0 };
@@ -310,13 +322,10 @@ export class EduStore {
     g.stars = Math.max(g.stars, stars);
     p.games[gameMeta.id] = g;
     p.stars += stars;
-    p.quests.todayPlays++;
-    if (gameMeta.world && !p.quests.todayWorlds.includes(gameMeta.world)) {
-      p.quests.todayWorlds.push(gameMeta.world);
-    }
-    p.pet.food += 1;
-    this.addPetXp(15);
-    this.checkTitles();
+    // Thưởng trực tiếp cho thú cưng mỗi khi bé học xong 1 trò
+    p.pet.food += 2;
+    p.pet.happy = Math.min(100, p.pet.happy + 5);
+    this.addPetXp(20);
     await this.saveProfile(p);
     await txRun(this.db, 'playHistory', 'readwrite', (s) =>
       s.add({
@@ -363,7 +372,7 @@ export class EduStore {
     this.saveProfile(p);
   }
 
-  /* ---------------- Quà, Sticker, Kho báu, Nhiệm vụ ---------------- */
+  /* ---------------- Album Sticker ---------------- */
   availableGifts() {
     const p = this.profile();
     const total = (this.rewards?.stickers || []).length;
@@ -425,43 +434,6 @@ export class EduStore {
     this.saveProfile(p);
   }
 
-  canDailyCheckin() {
-    return this.profile().checkin.lastDate !== todayStr();
-  }
-
-  openableChestsCount() {
-    const p = this.profile();
-    return (this.rewards?.treasureStops || []).filter((st) => !p.treasure.opened.includes(st.id) && p.stars >= st.needStars).length;
-  }
-
-  dailyQuests(p = this.profile()) {
-    return [
-      { id: 'd_play1', icon: '🎮', title: 'Chơi 1 trò bất kỳ hôm nay', cur: p.quests.todayPlays, goal: 1, reward: { stars: 3, food: 2 }, label: '+3 ⭐ · +2 🍎' },
-      { id: 'd_play3', icon: '🌟', title: 'Hoàn thành 3 trò chơi hôm nay', cur: p.quests.todayPlays, goal: 3, reward: { stars: 5, food: 3, keys: 1 }, label: '+5 ⭐ · +3 🍎 · +1 🔑' },
-      { id: 'd_w2',    icon: '🏝️', title: 'Khám phá 2 vương quốc khác nhau', cur: p.quests.todayWorlds.length, goal: 2, reward: { stars: 4, food: 2 }, label: '+4 ⭐ · +2 🍎' },
-      { id: 'd_pet1',  icon: '🐾', title: 'Chăm sóc thú cưng 1 lần', cur: p.quests.todayPetCare, goal: 1, reward: { stars: 2, food: 2 }, label: '+2 ⭐ · +2 🍎' },
-    ];
-  }
-
-  milestoneQuests(p = this.profile()) {
-    const plays = this.totalPlaysCount(p);
-    return [
-      { id: 'm_p5',   icon: '🎯', title: 'Chơi tổng cộng 5 lượt', cur: plays, goal: 5, reward: { stars: 5, food: 3, keys: 1 }, label: '+5 ⭐ · +3 🍎 · +1 🔑' },
-      { id: 'm_p15',  icon: '🚀', title: 'Chơi tổng cộng 15 lượt', cur: plays, goal: 15, reward: { stars: 10, food: 5, keys: 1 }, label: '+10 ⭐ · +5 🍎 · +1 🔑' },
-      { id: 'm_s25',  icon: '⭐', title: 'Tích lũy 25 ngôi sao', cur: p.stars, goal: 25, reward: { stars: 6, food: 4 }, label: '+6 ⭐ · +4 🍎' },
-      { id: 'm_st6',  icon: '📘', title: 'Sưu tầm 6 sticker Album', cur: p.stickers.length, goal: 6, reward: { stars: 6, food: 4 }, label: '+6 ⭐ · +4 🍎' },
-      { id: 'm_pet3', icon: '🦉', title: 'Nuôi thú cưng lên Cấp 3', cur: p.pet.level, goal: 3, reward: { stars: 8, food: 5, keys: 1 }, label: '+8 ⭐ · +5 🍎 · +1 🔑' },
-    ];
-  }
-
-  claimableQuestsCount() {
-    const p = this.profile();
-    let n = 0;
-    this.dailyQuests(p).forEach((q) => { if (q.cur >= q.goal && !p.quests.claimedDaily.includes(q.id)) n++; });
-    this.milestoneQuests(p).forEach((q) => { if (q.cur >= q.goal && !p.quests.claimedMilestones.includes(q.id)) n++; });
-    return n;
-  }
-
   /* ---------------- Phòng Tranh & Lịch sử chơi (IndexedDB) ---------------- */
   async saveArtwork(dataUrl, title = 'Tranh của bé') {
     const art = {
@@ -490,7 +462,7 @@ export class EduStore {
   }
 
   async exportBackupJson() {
-    return JSON.stringify({ version: 1, exportedAt: new Date().toISOString(), settings: this.settings, profiles: this.profiles }, null, 2);
+    return JSON.stringify({ version: 2, exportedAt: new Date().toISOString(), settings: this.settings, profiles: this.profiles }, null, 2);
   }
 }
 

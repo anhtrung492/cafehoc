@@ -5,16 +5,16 @@
     "age5": { "name": "5 tuổi", "label": "🍃 Bé 5 tuổi", "icon": "🍃" }
   },
   "worlds": [
-    { "id": "mausac",  "name": "Màu Sắc",       "say": "Vương quốc màu sắc",       "emoji": "🎨", "color": "#ff7aa2", "bg": "linear-gradient(135deg,#ffe0eb,#ffb3cb)", "img": "" },
-    { "id": "hinhhoc", "name": "Hình Dạng",     "say": "Vương quốc hình dạng",     "emoji": "🔺", "color": "#4ea8ff", "bg": "linear-gradient(135deg,#dbeeff,#a8d5ff)", "img": "assets/images/island-math.jpg" },
-    { "id": "demso",   "name": "Đếm Số",        "say": "Vương quốc đếm số",        "emoji": "🔢", "color": "#ffb703", "bg": "linear-gradient(135deg,#fff3c4,#ffd966)", "img": "assets/images/island-counting.jpg" },
-    { "id": "chucai",  "name": "Chữ Cái",       "say": "Vương quốc chữ cái",       "emoji": "🔤", "color": "#ff8fab", "bg": "linear-gradient(135deg,#ffe5ec,#ffc2d1)", "img": "assets/images/island-letters.jpg" },
-    { "id": "dongvat", "name": "Động Vật",      "say": "Vương quốc động vật",      "emoji": "🦁", "color": "#fb8500", "bg": "linear-gradient(135deg,#ffedd5,#fdba74)", "img": "" },
-    { "id": "logic",   "name": "Tư Duy Logic",  "say": "Vương quốc tư duy logic",  "emoji": "🧠", "color": "#8b5cf6", "bg": "linear-gradient(135deg,#ede9fe,#c4b5fd)", "img": "" },
-    { "id": "trinho",  "name": "Trí Nhớ",       "say": "Vương quốc trí nhớ",       "emoji": "🃏", "color": "#ec4899", "bg": "linear-gradient(135deg,#fce7f3,#f9a8d4)", "img": "" },
-    { "id": "quansat", "name": "Quan Sát",      "say": "Vương quốc quan sát",      "emoji": "👀", "color": "#06b6d4", "bg": "linear-gradient(135deg,#cffafe,#67e8f9)", "img": "" },
-    { "id": "vandong", "name": "Vận Động Tinh", "say": "Vương quốc vận động tinh", "emoji": "✋", "color": "#22c55e", "bg": "linear-gradient(135deg,#dcfce7,#86efac)", "img": "assets/images/island-computer.jpg" },
-    { "id": "amnhac",  "name": "Âm Nhạc & Thế Giới", "say": "Vương quốc âm nhạc và thế giới", "emoji": "🎵", "color": "#14b8a6", "bg": "linear-gradient(135deg,#ccfbf1,#5eead4)", "img": "" }
+    { "id": "mausac",  "name": "Màu Sắc",       "say": "Vương quốc màu sắc",       "emoji": "🎨", "color": "#ff7aa2", "bg": "linear-gradient(135deg,#ffe5ef,#ffc2d8)", "img": "assets/images/worlds/world-mausac.svg" },
+    { "id": "hinhhoc", "name": "Hình Dạng",     "say": "Vương quốc hình dạng",     "emoji": "🔺", "color": "#4ea8ff", "bg": "linear-gradient(135deg,#e0f1ff,#b8deff)", "img": "assets/images/worlds/world-hinhhoc.svg" },
+    { "id": "demso",   "name": "Đếm Số",        "say": "Vương quốc đếm số",        "emoji": "🔢", "color": "#ffb703", "bg": "linear-gradient(135deg,#fff5cc,#ffe082)", "img": "assets/images/worlds/world-demso.svg" },
+    { "id": "chucai",  "name": "Chữ Cái",       "say": "Vương quốc chữ cái",       "emoji": "🔤", "color": "#ff8fab", "bg": "linear-gradient(135deg,#ffe8f0,#ffc8dc)", "img": "assets/images/worlds/world-chucai.svg" },
+    { "id": "dongvat", "name": "Động Vật",      "say": "Vương quốc động vật",      "emoji": "🦁", "color": "#fb8500", "bg": "linear-gradient(135deg,#fff0db,#ffd199)", "img": "assets/images/worlds/world-dongvat.svg" },
+    { "id": "logic",   "name": "Tư Duy Logic",  "say": "Vương quốc tư duy logic",  "emoji": "🧠", "color": "#8b5cf6", "bg": "linear-gradient(135deg,#efe9ff,#d3c4ff)", "img": "assets/images/worlds/world-logic.svg" },
+    { "id": "trinho",  "name": "Trí Nhớ",       "say": "Vương quốc trí nhớ",       "emoji": "🃏", "color": "#ec4899", "bg": "linear-gradient(135deg,#fce7f3,#f9b8d9)", "img": "assets/images/worlds/world-trinho.svg" },
+    { "id": "quansat", "name": "Quan Sát",      "say": "Vương quốc quan sát",      "emoji": "👀", "color": "#06b6d4", "bg": "linear-gradient(135deg,#d8f9ff,#8cecff)", "img": "assets/images/worlds/world-quansat.svg" },
+    { "id": "vandong", "name": "Vận Động Tinh", "say": "Vương quốc vận động tinh", "emoji": "✋", "color": "#22c55e", "bg": "linear-gradient(135deg,#dcfce7,#9ef0ba)", "img": "assets/images/worlds/world-vandong.svg" },
+    { "id": "amnhac",  "name": "Âm Nhạc & Thế Giới", "say": "Vương quốc âm nhạc và thế giới", "emoji": "🎵", "color": "#14b8a6", "bg": "linear-gradient(135deg,#d3fbf5,#7ef0de)", "img": "assets/images/worlds/world-amnhac.svg" }
   ],
   "games": [
     { "id": "ms-cau-vong",     "world": "mausac",  "title": "Học màu cầu vồng",     "icon": "🌈", "age": "age3" },

@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 240">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#ffe8cc"/><stop offset="100%" stop-color="#fffaf2"/></linearGradient>
+    <linearGradient id="hill" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#b4ed9b"/><stop offset="100%" stop-color="#7fd673"/></linearGradient>
+  </defs>
+  <rect width="400" height="240" fill="url(#sky)"/>
+  <circle cx="58" cy="48" r="24" fill="#ffca3a" stroke="#f59e0b" stroke-width="3.5"/>
+  <ellipse cx="200" cy="222" rx="225" ry="56" fill="url(#hill)" stroke="#5cb85c" stroke-width="4"/>
+  <!-- Cute Red Barn -->
+  <g transform="translate(260,72)">
+    <polygon points="56,6 6,48 106,48" fill="#ff6b6b" stroke="#5a4636" stroke-width="4" stroke-linejoin="round"/>
+    <rect x="14" y="48" width="84" height="72" rx="8" fill="#ff8787" stroke="#5a4636" stroke-width="4"/>
+    <rect x="38" y="74" width="36" height="46" rx="6" fill="#fff3d1" stroke="#5a4636" stroke-width="3.5"/>
+    <line x1="38" y1="74" x2="74" y2="120" stroke="#c9935b" stroke-width="3"/>
+    <line x1="74" y1="74" x2="38" y2="120" stroke="#c9935b" stroke-width="3"/>
+  </g>
+  <!-- Cute Bunny -->
+  <g transform="translate(86,104)">
+    <ellipse cx="22" cy="18" rx="10" ry="26" fill="#fff" stroke="#5a4636" stroke-width="4"/>
+    <ellipse cx="22" cy="18" rx="5" ry="16" fill="#ffc2d4"/>
+    <ellipse cx="48" cy="18" rx="10" ry="26" fill="#fff" stroke="#5a4636" stroke-width="4"/>
+    <ellipse cx="48" cy="18" rx="5" ry="16" fill="#ffc2d4"/>
+    <circle cx="35" cy="54" r="30" fill="#fff" stroke="#5a4636" stroke-width="4"/>
+    <circle cx="25" cy="50" r="4" fill="#5a4636"/><circle cx="45" cy="50" r="4" fill="#5a4636"/>
+    <polygon points="35,56 31,61 39,61" fill="#ff7aa2"/>
+    <circle cx="17" cy="58" r="5" fill="#ffb3c6" opacity="0.7"/><circle cx="53" cy="58" r="5" fill="#ffb3c6" opacity="0.7"/>
+  </g>
+  <!-- Cute Kitty -->
+  <g transform="translate(172,118)">
+    <polygon points="10,28 16,4 32,20" fill="#ffd1dc" stroke="#5a4636" stroke-width="4" stroke-linejoin="round"/>
+    <polygon points="62,28 56,4 40,20" fill="#ffd1dc" stroke="#5a4636" stroke-width="4" stroke-linejoin="round"/>
+    <circle cx="36" cy="44" r="29" fill="#ffd1dc" stroke="#5a4636" stroke-width="4"/>
+    <circle cx="26" cy="40" r="4" fill="#5a4636"/><circle cx="46" cy="40" r="4" fill="#5a4636"/>
+    <path d="M31 49 Q36 55 41 49" fill="none" stroke="#5a4636" stroke-width="3" stroke-linecap="round"/>
+    <line x1="2" y1="44" x2="14" y2="46" stroke="#5a4636" stroke-width="2.5"/><line x1="70" y1="44" x2="58" y2="46" stroke="#5a4636" stroke-width="2.5"/>
+  </g>
+</svg>

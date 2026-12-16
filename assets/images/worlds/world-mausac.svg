@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 240">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#ffe0ef"/><stop offset="100%" stop-color="#fff6fa"/></linearGradient>
+    <linearGradient id="hill" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#b8f2b2"/><stop offset="100%" stop-color="#8be388"/></linearGradient>
+  </defs>
+  <rect width="400" height="240" fill="url(#sky)"/>
+  <!-- Rainbow -->
+  <path d="M55 190 A145 145 0 0 1 345 190" fill="none" stroke="#ff758f" stroke-width="18" stroke-linecap="round"/>
+  <path d="M73 190 A127 127 0 0 1 327 190" fill="none" stroke="#ffab5e" stroke-width="18" stroke-linecap="round"/>
+  <path d="M91 190 A109 109 0 0 1 309 190" fill="none" stroke="#ffe066" stroke-width="18" stroke-linecap="round"/>
+  <path d="M109 190 A91 91 0 0 1 291 190" fill="none" stroke="#7bd88f" stroke-width="18" stroke-linecap="round"/>
+  <path d="M127 190 A73 73 0 0 1 273 190" fill="none" stroke="#6ec6ff" stroke-width="18" stroke-linecap="round"/>
+  <path d="M145 190 A55 55 0 0 1 255 190" fill="none" stroke="#b388ff" stroke-width="16" stroke-linecap="round"/>
+  <!-- Clouds -->
+  <g fill="#ffffff" stroke="#d8cce0" stroke-width="3">
+    <path d="M36 188 Q28 164 52 162 Q64 142 90 154 Q112 156 108 188 Z"/>
+    <path d="M292 188 Q288 158 314 156 Q332 140 354 158 Q376 162 368 188 Z"/>
+  </g>
+  <ellipse cx="200" cy="226" rx="220" ry="52" fill="url(#hill)" stroke="#68b86a" stroke-width="4"/>
+  <!-- Glossy Paint Palette -->
+  <g transform="translate(120,104)">
+    <path d="M22 46 C8 18 44 -4 96 6 C144 16 158 58 134 86 C116 106 86 98 82 82 C78 68 58 76 46 86 C26 98 10 72 22 46 Z" fill="#fff1d0" stroke="#6d523d" stroke-width="4.5"/>
+    <circle cx="54" cy="30" r="13" fill="#ff595e" stroke="#fff" stroke-width="3"/>
+    <circle cx="88" cy="24" r="13" fill="#ffca3a" stroke="#fff" stroke-width="3"/>
+    <circle cx="118" cy="42" r="13" fill="#52c468" stroke="#fff" stroke-width="3"/>
+    <circle cx="114" cy="72" r="12" fill="#3b9eff" stroke="#fff" stroke-width="3"/>
+    <circle cx="38" cy="60" r="12" fill="#9b72ff" stroke="#fff" stroke-width="3"/>
+    <ellipse cx="66" cy="60" rx="10" ry="8" fill="#ffe0ef" stroke="#6d523d" stroke-width="3"/>
+  </g>
+  <!-- Cute Brush -->
+  <g transform="translate(262,88) rotate(28)">
+    <rect x="-7" y="18" width="14" height="62" rx="7" fill="#ff924c" stroke="#6d523d" stroke-width="3.5"/>
+    <rect x="-8" y="8" width="16" height="14" rx="3" fill="#d9e6f2" stroke="#6d523d" stroke-width="3.5"/>
+    <path d="M-9 8 C-10 -14 10 -14 9 8 Z" fill="#ff595e" stroke="#6d523d" stroke-width="3.5"/>
+  </g>
+  <!-- Sparkles -->
+  <text x="48" y="54" font-size="26">✨</text>
+  <text x="330" y="58" font-size="24">⭐</text>
+</svg>

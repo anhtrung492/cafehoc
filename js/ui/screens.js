@@ -1,6 +1,6 @@
 /* =========================================================
    EduGame – CÁC MÀN HÌNH CHÍNH: CHÀO · BẢN ĐỒ 10 CHỦ ĐỀ · THẾ GIỚI · PHỤ HUYNH
-   Ưu tiên cảm ứng iPad, tương thích điện thoại & PC, không hiện thanh cuộn
+   Đã bỏ Nhiệm vụ, Kho báu, Danh hiệu & Quà; tối ưu toàn diện hình ảnh cho iPad
    ========================================================= */
 import { el, img, mascotBubble, mount, holdButton, openParentGate, pick, COLORS } from './dom.js';
 import { unlockAudio, sfx, bgm, speak, audioClipCount } from '../audio/sound.js';
@@ -12,8 +12,8 @@ export function createScreens({ catalog, content, rewards, nav }) {
   /* ==================== 1. MÀN HÌNH CHÀO ==================== */
   function showWelcome() {
     const p = store.profile();
-    const titleObj = store.activeTitleObj();
     const ageObj = catalog.ages[p.age] || catalog.ages.age3;
+    const petDef = store.petDef(p.pet.type);
 
     const titleEl = el('h1', { class: 'title' },
       [...'EduGame'].map((ch, i) => el('span', {
@@ -32,8 +32,8 @@ export function createScreens({ catalog, content, rewards, nav }) {
       ])
     ));
 
-    // 4 đảo hình ảnh minh họa gọn gàng trên màn chào
-    const previewWorlds = catalog.worlds.filter((w) => w.img).slice(0, 4);
+    // 4 thẻ minh họa SVG 5:3 sắc nét cho 4 chủ đề tiêu biểu trên màn chào
+    const previewWorlds = catalog.worlds.slice(0, 4);
     const islandsStrip = el('div', { class: 'welcome-islands-strip' }, previewWorlds.map((w) =>
       el('button', {
         class: 'welcome-island-dot',
@@ -67,7 +67,7 @@ export function createScreens({ catalog, content, rewards, nav }) {
     mount(el('div', { class: 'screen welcome' }, [
       el('div', { class: 'welcome-card' }, [
         titleEl,
-        el('div', { class: 'welcome-title-badge', text: `${titleObj.icon} ${titleObj.name} · ${ageObj.label}` }),
+        el('div', { class: 'welcome-title-badge', text: `${ageObj.label} · ${petDef.icon} ${p.pet.name} Lv.${p.pet.level}` }),
         el('div', { class: 'welcome-hero' }, [
           el('span', { class: 'hero-spark s1', text: '✨' }),
           img('assets/images/mascot.jpg', '🦉', 'welcome-mascot'),
@@ -81,19 +81,14 @@ export function createScreens({ catalog, content, rewards, nav }) {
     ]));
   }
 
-  /* ==================== 2. BẢN ĐỒ PHIÊU LƯU 10 CHỦ ĐỀ ==================== */
+  /* ==================== 2. BẢN ĐỒ 10 CHỦ ĐỀ CHUẨN IPAD ==================== */
   function showMap(greet = false) {
+    store.refreshPetStats();
     const p = store.profile();
-    const titleObj = store.activeTitleObj();
     const ageObj = catalog.ages[p.age] || catalog.ages.age3;
-    const totalGames = catalog.games.length;
-    const playedGames = catalog.games.filter((g) => p.games[g.id]?.plays > 0).length;
-    const advPct = Math.round((playedGames / totalGames) * 100);
-
-    const questN = store.claimableQuestsCount();
-    const chestN = store.openableChestsCount();
+    const petDef = store.petDef(p.pet.type);
     const giftN = store.availableGifts();
-    const checkinDot = store.canDailyCheckin();
+    const petAlert = store.petNeedsAttention();
 
     const bgmBtn = el('button', {
       class: 'icon-btn',
@@ -104,28 +99,18 @@ export function createScreens({ catalog, content, rewards, nav }) {
 
     const topBar = el('div', { class: 'top-bar' }, [
       el('button', { class: 'icon-btn', text: '🏠', title: 'Trang chủ', on: { click: () => { sfx.tap(); showWelcome(); } } }),
-      mascotBubble(`Chào ${p.name}! Hôm nay mình khám phá vương quốc nào ta?`, true),
+      mascotBubble(`Chào ${p.name}! Hôm nay mình học chủ đề nào ta?`, true),
       bgmBtn,
       el('div', { class: 'star-badge', text: `⭐ ${p.stars}` }),
       el('button', { class: 'icon-btn', text: '⚙️', title: 'Phụ huynh', on: { click: () => openParentGate(showParent) } }),
     ]);
 
-    const hubBar = el('div', { class: 'hub-bar' }, [
-      el('button', { class: 'hub-btn', style: '--hc:#f59e0b', on: { click: () => { sfx.tap(); nav.showQuests(); } } }, [
-        el('span', { text: '📋 Nhiệm vụ' }),
-        questN > 0 ? el('span', { class: 'gift-dot gift-pulse', text: String(questN) }) : null,
-      ]),
-      el('button', { class: 'hub-btn', style: '--hc:#ec4899', on: { click: () => { sfx.tap(); nav.showTreasureMap(); } } }, [
-        el('span', { text: '💎 Kho báu' }),
-        chestN > 0 ? el('span', { class: 'gift-dot gift-pulse', text: String(chestN) }) : null,
-      ]),
-      el('button', { class: 'hub-btn', style: '--hc:#22c55e', on: { click: () => { sfx.tap(); nav.showPet(); } } }, [
-        el('span', { text: `${store.petStageEmoji()} ${p.pet.name}` }),
-        el('span', { class: 'hub-sub', text: `Lv.${p.pet.level}` }),
-      ]),
-      el('button', { class: 'hub-btn', style: '--hc:#8b5cf6', on: { click: () => { sfx.tap(); nav.showTitlesAndGifts(); } } }, [
-        el('span', { text: '👑 Danh hiệu & Quà' }),
-        checkinDot ? el('span', { class: 'gift-dot gift-pulse', text: '!' }) : null,
+    // Thanh tiện ích gọn gàng: Nuôi thú nâng cao · Album · Phòng Tranh + Bộ lọc ngay cùng hàng trên iPad
+    const hubBar = el('div', { class: 'hub-bar ipad-hub' }, [
+      el('button', { class: 'hub-btn pet-hero-btn', style: '--hc:#22c55e', on: { click: () => { sfx.sparkle(); nav.showPet('feed'); } } }, [
+        el('span', { text: `${petDef.icon} Nuôi ${p.pet.name}` }),
+        el('span', { class: 'hub-sub', text: `Lv.${p.pet.level} · 🍎${p.pet.food}` }),
+        petAlert ? el('span', { class: 'gift-dot gift-pulse', text: '!' }) : null,
       ]),
       el('button', { class: 'hub-btn', style: '--hc:#3b9eff', on: { click: () => { sfx.tap(); nav.showAlbum(false); } } }, [
         el('span', { text: '📘 Album' }),
@@ -134,30 +119,19 @@ export function createScreens({ catalog, content, rewards, nav }) {
       el('button', { class: 'hub-btn', style: '--hc:#14b8a6', on: { click: () => { sfx.tap(); nav.showGallery(); } } }, [
         el('span', { text: '🖼️ Phòng Tranh' }),
       ]),
-    ]);
-
-    const advStrip = el('div', { class: 'adv-strip' }, [
-      el('span', { class: 'adv-title-pill', text: `${titleObj.icon} ${titleObj.name} · ${ageObj.label}` }),
-      el('div', { class: 'adv-bar-wrap' }, [
-        el('div', { class: 'adv-bar' }, [el('div', { class: 'adv-bar-fill', style: `width:${advPct}%` })]),
-        el('span', { class: 'adv-bar-txt', text: `${playedGames}/${totalGames} trò` }),
-      ]),
-    ]);
-
-    const filterRow = el('div', { class: 'map-filters' }, [
       el('button', {
         class: 'filter-pill' + (mapFilter === 'all' ? ' active' : ''),
-        text: '🗺️ 10 Vương quốc',
+        text: '🗺️ 10 Chủ đề',
         on: { click: () => { sfx.tap(); mapFilter = 'all'; showMap(false); } },
       }),
       el('button', {
         class: 'filter-pill' + (mapFilter === 'age' ? ' active' : ''),
-        text: `${ageObj.icon} Phù hợp ${ageObj.name}`,
+        text: `${ageObj.icon} ${ageObj.name}`,
         on: { click: () => { sfx.tap(); mapFilter = 'age'; showMap(false); } },
       }),
       el('button', {
         class: 'filter-pill',
-        text: '🎲 Chơi ngẫu nhiên',
+        text: '🎲 Ngẫu nhiên',
         on: {
           click: () => {
             sfx.sparkle();
@@ -168,38 +142,24 @@ export function createScreens({ catalog, content, rewards, nav }) {
       }),
     ]);
 
-    // Xác định chặng phiêu lưu hiện tại (vương quốc đầu tiên chưa hoàn thành hết)
-    let curWorldIdx = catalog.worlds.findIndex((w) => {
-      const gs = catalog.games.filter((g) => g.world === w.id);
-      return gs.some((g) => !(p.games[g.id]?.plays > 0));
-    });
-    if (curWorldIdx < 0) curWorldIdx = catalog.worlds.length - 1;
-
     const worldsToShow = mapFilter === 'age'
       ? catalog.worlds.filter((w) => catalog.games.some((g) => g.world === w.id && g.age === p.age))
       : catalog.worlds;
 
-    const grid = el('div', { class: 'island-grid multi-island' }, worldsToShow.map((w, idx) => {
+    const grid = el('div', { class: 'island-grid multi-island ipad-world-grid' }, worldsToShow.map((w, idx) => {
       const wGames = catalog.games.filter((g) => g.world === w.id);
       const done = wGames.filter((g) => p.games[g.id]?.plays > 0).length;
       const pct = wGames.length ? Math.round((done / wGames.length) * 100) : 0;
       const allDone = done >= wGames.length && wGames.length > 0;
-      const globalIdx = catalog.worlds.findIndex((x) => x.id === w.id);
-      const isCurrent = globalIdx === curWorldIdx;
 
-      const thumb = el('div', { class: 'island-thumb', style: w.img ? '' : `background:${w.bg}` }, [
-        w.img ? img(w.img, w.emoji, 'island-img-fill') : el('span', { class: 'island-big-emoji', text: w.emoji }),
-        el('span', { class: 'island-step', text: String(globalIdx + 1) }),
-        allDone
-          ? el('span', { class: 'island-here done', text: '⭐' })
-          : isCurrent
-            ? el('span', { class: 'island-here', text: p.avatar })
-            : null,
+      const thumb = el('div', { class: 'island-thumb', style: `background:${w.bg}` }, [
+        img(w.img, w.emoji, 'island-img-fill'),
+        allDone ? el('span', { class: 'island-here done', text: '⭐' }) : null,
       ]);
 
       return el('button', {
-        class: 'island-card' + (isCurrent ? ' current-stop' : ''),
-        style: `--c:${w.color}; animation-delay:${idx * 0.04}s`,
+        class: 'island-card',
+        style: `--c:${w.color}; animation-delay:${idx * 0.035}s`,
         on: { click: () => { sfx.tap(); showWorld(w.id, true); } },
       }, [
         thumb,
@@ -211,11 +171,11 @@ export function createScreens({ catalog, content, rewards, nav }) {
       ]);
     }));
 
-    mount(el('div', { class: 'screen map' }, [topBar, hubBar, advStrip, filterRow, grid]));
-    if (greet) speak('Chào bé đến với EduGame! Bé chọn một vương quốc để chơi nha!');
+    mount(el('div', { class: 'screen map' }, [topBar, hubBar, grid]));
+    if (greet) speak('Chào bé đến với EduGame! Bé chọn một chủ đề để vừa chơi vừa học nha!');
   }
 
-  /* ==================== 3. DANH SÁCH TRÒ CHƠI TRONG VƯƠNG QUỐC ==================== */
+  /* ==================== 3. DANH SÁCH TRÒ CHƠI TRONG CHỦ ĐỀ ==================== */
   function showWorld(worldId, announce = false) {
     const w = catalog.worlds.find((x) => x.id === worldId);
     if (!w) return showMap(false);
@@ -245,7 +205,10 @@ export function createScreens({ catalog, content, rewards, nav }) {
         mascotBubble(`${w.emoji} ${w.say}! Bé chọn trò chơi mình thích nha!`, true),
         el('div', { class: 'star-badge', text: `⭐ ${p.stars}` }),
       ]),
-      el('h2', { class: 'island-title', text: `${w.emoji} ${w.name}` }),
+      el('div', { class: 'world-banner', style: `--c:${w.color}` }, [
+        el('div', { class: 'world-banner-art' }, [img(w.img, w.emoji, 'island-img-fill')]),
+        el('h2', { class: 'island-title', text: `${w.emoji} ${w.name}` }),
+      ]),
       grid,
     ]));
     if (announce) speak(`${w.say}. Bé chọn trò chơi mình thích nha!`);
@@ -256,7 +219,6 @@ export function createScreens({ catalog, content, rewards, nav }) {
     const p = store.profile();
     const s = store.settings;
 
-    // 1. Hồ sơ các bé
     const profList = el('div', { class: 'parent-profiles' }, store.profiles.map((prof) =>
       el('div', { class: 'parent-prof-row' + (prof.id === p.id ? ' active' : '') }, [
         el('button', {
@@ -304,7 +266,6 @@ export function createScreens({ catalog, content, rewards, nav }) {
       },
     });
 
-    // 2. Độ tuổi 3–5 tuổi
     const ageCard = el('div', { class: 'card' }, [
       el('h3', { text: '🎂 Độ tuổi của bé (tự chỉnh độ khó)' }),
       el('div', { class: 'level-choices' }, Object.entries(catalog.ages).map(([k, info]) =>
@@ -321,7 +282,6 @@ export function createScreens({ catalog, content, rewards, nav }) {
       el('p', { class: 'hint', text: '• 5 tuổi: phạm vi 1–10, puzzle 3×3, chuỗi nhớ 5 bước.' }),
     ]);
 
-    // 3. Âm thanh & Thời gian chơi
     const rateSlider = el('input', {
       type: 'range', class: 'field', min: '0.75', max: '1.15', step: '0.05', value: String(s.rate),
       on: { input: (e) => { s.rate = parseFloat(e.target.value); store.saveSettings(); } },
@@ -354,7 +314,6 @@ export function createScreens({ catalog, content, rewards, nav }) {
       el('p', { class: 'hint', text: `⏱️ Hôm nay ${p.name} đã chơi: ${Math.round(p.dailyPlay.minutes)} phút.` }),
     ]);
 
-    // 4. Tiến độ chữ cái & số + Lịch sử IndexedDB
     const letterGrid = el('div', { class: 'letter-seen' }, content.letters.map((L) => {
       const rec = p.letters[L.ch];
       let cls = '';
@@ -397,6 +356,7 @@ export function createScreens({ catalog, content, rewards, nav }) {
 
     const reportCard = el('div', { class: 'card full-span' }, [
       el('h3', { text: `📊 Báo cáo học tập của ${p.avatar} ${p.name}` }),
+      el('p', { class: 'hint', text: `🐾 Thú cưng: ${p.pet.name} (Cấp ${p.pet.level}) · Cho ăn ${p.pet.careStats.feeds} lần · Tắm ${p.pet.careStats.baths} lần · Chơi bóng ${p.pet.careStats.plays} lần.` }),
       el('div', { class: 'legend' }, [
         '29 chữ cái tiếng Việt: ',
         el('span', { class: 'lg mastered', text: 'Thuộc tốt' }),
@@ -430,11 +390,10 @@ export function createScreens({ catalog, content, rewards, nav }) {
       ]),
     ]));
 
-    // Nạp lịch sử chơi bất đồng bộ từ IndexedDB
     const history = await store.getHistory(p.id, 12);
     historyList.innerHTML = '';
     if (!history.length) {
-      historyList.append(el('li', { text: 'Chưa có lượt chơi nào. Bé hãy bắt đầu khám phá 10 vương quốc nha!' }));
+      historyList.append(el('li', { text: 'Chưa có lượt chơi nào. Bé hãy bắt đầu khám phá 10 chủ đề nha!' }));
     } else {
       history.forEach((h) => {
         const dt = new Date(h.playedAt).toLocaleString('vi-VN', { hour: '2-digit', minute: '2-digit', day: '2-digit', month: '2-digit' });
