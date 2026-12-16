@@ -1,0 +1,73 @@
+{
+  "ages": {
+    "age3": { "name": "3 tuổi", "label": "🌱 Bé 3 tuổi", "icon": "🌱" },
+    "age4": { "name": "4 tuổi", "label": "🌿 Bé 4 tuổi", "icon": "🌿" },
+    "age5": { "name": "5 tuổi", "label": "🍃 Bé 5 tuổi", "icon": "🍃" }
+  },
+  "worlds": [
+    { "id": "mausac",  "name": "Màu Sắc",       "say": "Vương quốc màu sắc",       "emoji": "🎨", "color": "#ff7aa2", "bg": "linear-gradient(135deg,#ffe0eb,#ffb3cb)", "img": "" },
+    { "id": "hinhhoc", "name": "Hình Dạng",     "say": "Vương quốc hình dạng",     "emoji": "🔺", "color": "#4ea8ff", "bg": "linear-gradient(135deg,#dbeeff,#a8d5ff)", "img": "assets/images/island-math.jpg" },
+    { "id": "demso",   "name": "Đếm Số",        "say": "Vương quốc đếm số",        "emoji": "🔢", "color": "#ffb703", "bg": "linear-gradient(135deg,#fff3c4,#ffd966)", "img": "assets/images/island-counting.jpg" },
+    { "id": "chucai",  "name": "Chữ Cái",       "say": "Vương quốc chữ cái",       "emoji": "🔤", "color": "#ff8fab", "bg": "linear-gradient(135deg,#ffe5ec,#ffc2d1)", "img": "assets/images/island-letters.jpg" },
+    { "id": "dongvat", "name": "Động Vật",      "say": "Vương quốc động vật",      "emoji": "🦁", "color": "#fb8500", "bg": "linear-gradient(135deg,#ffedd5,#fdba74)", "img": "" },
+    { "id": "logic",   "name": "Tư Duy Logic",  "say": "Vương quốc tư duy logic",  "emoji": "🧠", "color": "#8b5cf6", "bg": "linear-gradient(135deg,#ede9fe,#c4b5fd)", "img": "" },
+    { "id": "trinho",  "name": "Trí Nhớ",       "say": "Vương quốc trí nhớ",       "emoji": "🃏", "color": "#ec4899", "bg": "linear-gradient(135deg,#fce7f3,#f9a8d4)", "img": "" },
+    { "id": "quansat", "name": "Quan Sát",      "say": "Vương quốc quan sát",      "emoji": "👀", "color": "#06b6d4", "bg": "linear-gradient(135deg,#cffafe,#67e8f9)", "img": "" },
+    { "id": "vandong", "name": "Vận Động Tinh", "say": "Vương quốc vận động tinh", "emoji": "✋", "color": "#22c55e", "bg": "linear-gradient(135deg,#dcfce7,#86efac)", "img": "assets/images/island-computer.jpg" },
+    { "id": "amnhac",  "name": "Âm Nhạc & Thế Giới", "say": "Vương quốc âm nhạc và thế giới", "emoji": "🎵", "color": "#14b8a6", "bg": "linear-gradient(135deg,#ccfbf1,#5eead4)", "img": "" }
+  ],
+  "games": [
+    { "id": "ms-cau-vong",     "world": "mausac",  "title": "Học màu cầu vồng",     "icon": "🌈", "age": "age3" },
+    { "id": "ms-chon-mau",     "world": "mausac",  "title": "Chạm đúng màu sắc",    "icon": "🔴", "age": "age3" },
+    { "id": "ms-to-mau",       "world": "mausac",  "title": "Tô màu tranh xinh",    "icon": "🎨", "age": "age3" },
+    { "id": "ms-pha-mau",      "world": "mausac",  "title": "Pha màu phép thuật",   "icon": "🧪", "age": "age4" },
+
+    { "id": "hh-hinh-gi",      "world": "hinhhoc", "title": "Hình gì đây?",         "icon": "🔺", "age": "age3" },
+    { "id": "hh-ghep-bong",    "world": "hinhhoc", "title": "Nối hình với bóng",    "icon": "👤", "age": "age3" },
+    { "id": "hh-tangram",      "world": "hinhhoc", "title": "Xếp hình Tangram",     "icon": "📐", "age": "age4" },
+    { "id": "hh-tim-hinh-giong","world":"hinhhoc", "title": "Tìm đồ vật theo hình", "icon": "⚽", "age": "age4" },
+
+    { "id": "ds-dem-ca",       "world": "demso",   "title": "Đếm cá trong ao",      "icon": "🐟", "age": "age3" },
+    { "id": "ds-cho-tho-an",   "world": "demso",   "title": "Cho thỏ ăn cà rốt",    "icon": "🐰", "age": "age3" },
+    { "id": "ds-noi-so",       "world": "demso",   "title": "Nối số với nhóm",      "icon": "🔗", "age": "age4" },
+    { "id": "ds-doan-tau",     "world": "demso",   "title": "Đoàn tàu số 1–10",     "icon": "🚂", "age": "age4" },
+    { "id": "ds-so-thieu",     "world": "demso",   "title": "Tìm số còn thiếu",     "icon": "❓", "age": "age5" },
+
+    { "id": "cc-the-chu",      "world": "chucai",  "title": "Thẻ 29 chữ cái",       "icon": "🃏", "age": "age3" },
+    { "id": "cc-bong-bay",     "world": "chucai",  "title": "Bong bóng chữ cái",    "icon": "🎈", "age": "age3" },
+    { "id": "cc-to-chu",       "world": "chucai",  "title": "Tập tô chữ Canvas",    "icon": "✏️", "age": "age4" },
+    { "id": "cc-hoa-thuong",   "world": "chucai",  "title": "Chữ hoa – chữ thường", "icon": "🔠", "age": "age5" },
+
+    { "id": "dv-the-gioi",     "world": "dongvat", "title": "Khám phá động vật",    "icon": "🐘", "age": "age3" },
+    { "id": "dv-song-o-dau",   "world": "dongvat", "title": "Động vật sống ở đâu?", "icon": "🌍", "age": "age3" },
+    { "id": "dv-ve-chuong",    "world": "dongvat", "title": "Đưa thú về chuồng",    "icon": "🐷", "age": "age4" },
+    { "id": "dv-an-gi",        "world": "dongvat", "title": "Thú cưng ăn gì ta?",   "icon": "🥕", "age": "age4" },
+
+    { "id": "lg-to-nho",       "world": "logic",   "title": "To – nhỏ, dài – ngắn", "icon": "📏", "age": "age3" },
+    { "id": "lg-nhieu-it",     "world": "logic",   "title": "Nhiều hơn – ít hơn",   "icon": "⚖️", "age": "age4" },
+    { "id": "lg-quy-luat",     "world": "logic",   "title": "Tìm quy luật vui",     "icon": "🔴", "age": "age4" },
+    { "id": "lg-khac-nhom",    "world": "logic",   "title": "Tìm vật khác nhóm",    "icon": "🤔", "age": "age4" },
+    { "id": "lg-trinh-tu",     "world": "logic",   "title": "Xếp đúng thứ tự",      "icon": "🎞️", "age": "age5" },
+
+    { "id": "tn-lat-the",      "world": "trinho",  "title": "Lật thẻ tìm cặp",      "icon": "🃏", "age": "age3" },
+    { "id": "tn-vi-tri",       "world": "trinho",  "title": "Bạn thú trốn ở đâu?",  "icon": "📍", "age": "age4" },
+    { "id": "tn-chuoi-mau",    "world": "trinho",  "title": "Nhớ chuỗi màu Simon",  "icon": "🌈", "age": "age4" },
+
+    { "id": "qs-khac-biet",    "world": "quansat", "title": "Tìm điểm khác biệt",   "icon": "🔎", "age": "age4" },
+    { "id": "qs-vat-an",       "world": "quansat", "title": "Tìm vật thể ẩn",       "icon": "🕵️", "age": "age3" },
+    { "id": "qs-bong-den",     "world": "quansat", "title": "Đoán hình qua bóng",   "icon": "🌑", "age": "age3" },
+    { "id": "qs-puzzle",       "world": "quansat", "title": "Ghép tranh Puzzle",    "icon": "🧩", "age": "age4" },
+
+    { "id": "vd-bong-bong",    "world": "vandong", "title": "Bóp bong bóng 2D",     "icon": "🫧", "age": "age3" },
+    { "id": "vd-bat-buom",     "world": "vandong", "title": "Bắt bướm lướt tay",    "icon": "🦋", "age": "age3" },
+    { "id": "vd-ve-tu-do",     "world": "vandong", "title": "Vẽ tranh & Lưu tranh", "icon": "🖌️", "age": "age3" },
+    { "id": "vd-noi-cham",     "world": "vandong", "title": "Vẽ hình nét chấm",     "icon": "✨", "age": "age4" },
+
+    { "id": "an-dan-phim",     "world": "amnhac",  "title": "Đàn Xylophone cầu vồng","icon": "🎹", "age": "age3" },
+    { "id": "an-dan-nhac-thu", "world": "amnhac",  "title": "Dàn nhạc thú cưng",    "icon": "🥁", "age": "age3" },
+    { "id": "an-thoi-tiet",    "world": "amnhac",  "title": "Thời tiết & 4 mùa",    "icon": "🌦️", "age": "age3" },
+    { "id": "an-vong-doi-cay", "world": "amnhac",  "title": "Vòng đời của cây",     "icon": "🌱", "age": "age4" },
+    { "id": "an-he-mat-troi",  "world": "amnhac",  "title": "Khám phá Mặt Trời",    "icon": "🪐", "age": "age4" },
+    { "id": "an-phan-loai-rac","world": "amnhac",  "title": "Phân loại rác xanh",   "icon": "♻️", "age": "age4" }
+  ]
+}

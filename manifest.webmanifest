@@ -1,0 +1,23 @@
+{
+  "name": "EduGame – Bé Vui Học 3–5 Tuổi",
+  "short_name": "EduGame",
+  "description": "Thế giới trò chơi giáo dục hoạt hình pastel dành cho trẻ 3–5 tuổi trên iPad, hoạt động 100% offline.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#bde7ff",
+  "theme_color": "#bde7ff",
+  "lang": "vi",
+  "icons": [
+    {
+      "src": "assets/images/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "assets/images/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

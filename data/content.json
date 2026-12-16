@@ -1,0 +1,70 @@
+{
+  "avatars": ["🐣", "🐰", "🐻", "🐱", "🐶", "🦊", "🐼", "🦁", "🦄", "🐸"],
+  "numWords": ["không", "một", "hai", "ba", "bốn", "năm", "sáu", "bảy", "tám", "chín", "mười"],
+  "letters": [
+    { "ch": "a", "say": "a", "word": "áo", "phrase": "cái áo", "emoji": "👕" },
+    { "ch": "ă", "say": "á", "word": "khăn", "phrase": "cái khăn", "emoji": "🧣" },
+    { "ch": "â", "say": "ớ", "word": "gấu", "phrase": "con gấu", "emoji": "🐻" },
+    { "ch": "b", "say": "bờ", "word": "bò", "phrase": "con bò", "emoji": "🐄" },
+    { "ch": "c", "say": "cờ", "word": "cá", "phrase": "con cá", "emoji": "🐟" },
+    { "ch": "d", "say": "dờ", "word": "dừa", "phrase": "trái dừa", "emoji": "🥥" },
+    { "ch": "đ", "say": "đờ", "word": "đồng hồ", "phrase": "cái đồng hồ", "emoji": "⏰" },
+    { "ch": "e", "say": "e", "word": "em bé", "phrase": "em bé", "emoji": "👶" },
+    { "ch": "ê", "say": "ê", "word": "ếch", "phrase": "con ếch", "emoji": "🐸" },
+    { "ch": "g", "say": "gờ", "word": "gà", "phrase": "con gà", "emoji": "🐔" },
+    { "ch": "h", "say": "hờ", "word": "hoa", "phrase": "bông hoa", "emoji": "🌸" },
+    { "ch": "i", "say": "i", "word": "khỉ", "phrase": "con khỉ", "emoji": "🐒" },
+    { "ch": "k", "say": "ca", "word": "kem", "phrase": "cây kem", "emoji": "🍦" },
+    { "ch": "l", "say": "lờ", "word": "lá", "phrase": "chiếc lá", "emoji": "🍃" },
+    { "ch": "m", "say": "mờ", "word": "mèo", "phrase": "con mèo", "emoji": "🐱" },
+    { "ch": "n", "say": "nờ", "word": "nho", "phrase": "trái nho", "emoji": "🍇" },
+    { "ch": "o", "say": "o", "word": "ong", "phrase": "con ong", "emoji": "🐝" },
+    { "ch": "ô", "say": "ô", "word": "ốc", "phrase": "con ốc", "emoji": "🐌" },
+    { "ch": "ơ", "say": "ơ", "word": "ớt", "phrase": "trái ớt", "emoji": "🌶️" },
+    { "ch": "p", "say": "pờ", "word": "pin", "phrase": "cục pin", "emoji": "🔋" },
+    { "ch": "q", "say": "quờ", "word": "quần", "phrase": "cái quần", "emoji": "👖" },
+    { "ch": "r", "say": "rờ", "word": "rùa", "phrase": "con rùa", "emoji": "🐢" },
+    { "ch": "s", "say": "sờ", "word": "sao", "phrase": "ngôi sao", "emoji": "⭐" },
+    { "ch": "t", "say": "tờ", "word": "táo", "phrase": "trái táo", "emoji": "🍎" },
+    { "ch": "u", "say": "u", "word": "ủng", "phrase": "đôi ủng", "emoji": "👢" },
+    { "ch": "ư", "say": "ư", "word": "trứng", "phrase": "trứng gà", "emoji": "🥚" },
+    { "ch": "v", "say": "vờ", "word": "voi", "phrase": "con voi", "emoji": "🐘" },
+    { "ch": "x", "say": "xờ", "word": "xe", "phrase": "chiếc xe", "emoji": "🚗" },
+    { "ch": "y", "say": "i dài", "word": "ly", "phrase": "cái ly", "emoji": "🥛" }
+  ],
+  "colors": [
+    { "id": "red",    "name": "Màu đỏ",         "hex": "#ff595e", "emoji": "🔴", "example": "🍎 Trái táo đỏ" },
+    { "id": "orange", "name": "Màu cam",        "hex": "#ff924c", "emoji": "🟠", "example": "🍊 Trái cam tươi" },
+    { "id": "yellow", "name": "Màu vàng",       "hex": "#ffca3a", "emoji": "🟡", "example": "☀️ Mặt trời vàng" },
+    { "id": "green",  "name": "Màu xanh lá",    "hex": "#52c468", "emoji": "🟢", "example": "🍃 Chiếc lá xanh" },
+    { "id": "blue",   "name": "Màu xanh dương", "hex": "#3b9eff", "emoji": "🔵", "example": "🐳 Cá voi xanh" },
+    { "id": "purple", "name": "Màu tím",        "hex": "#9b72ff", "emoji": "🟣", "example": "🍇 Chùm nho tím" },
+    { "id": "pink",   "name": "Màu hồng",       "hex": "#ff7aa2", "emoji": "🩷", "example": "🌸 Bông hoa hồng" },
+    { "id": "brown",  "name": "Màu nâu",        "hex": "#a46c3e", "emoji": "🟤", "example": "🐻 Bạn gấu nâu" }
+  ],
+  "shapes": [
+    { "id": "tron",    "name": "hình tròn",     "real": "⚽ Trái banh",    "svg": "<circle cx='50' cy='50' r='40'/>" },
+    { "id": "vuong",   "name": "hình vuông",    "real": "🎁 Hộp quà",      "svg": "<rect x='12' y='12' width='76' height='76' rx='8'/>" },
+    { "id": "tamgiac", "name": "hình tam giác", "real": "🍕 Miếng pizza",  "svg": "<polygon points='50,10 92,88 8,88' stroke-linejoin='round'/>" },
+    { "id": "chunhat", "name": "hình chữ nhật", "real": "📖 Quyển sách",   "svg": "<rect x='6' y='24' width='88' height='52' rx='8'/>" },
+    { "id": "sao",     "name": "ngôi sao",      "real": "⭐ Ngôi sao",     "svg": "<polygon stroke-linejoin='round' points='50,6 61,38 95,38 68,58 78,92 50,72 22,92 32,58 5,38 39,38'/>" },
+    { "id": "tim",     "name": "trái tim",      "real": "❤️ Trái tim",     "svg": "<path d='M50 86 C20 65 6 48 6 30 C6 15 18 7 30 7 C40 7 46 13 50 20 C54 13 60 7 70 7 C82 7 94 15 94 30 C94 48 80 65 50 86 Z'/>" }
+  ],
+  "animals": [
+    { "id": "cat",      "name": "Con mèo",    "emoji": "🐱", "sound": "Meo meo!",     "home": "farm",   "food": "🐟", "foodName": "Con cá",    "fact": "Mèo con thích uống sữa và bắt chuột!" },
+    { "id": "dog",      "name": "Con chó",    "emoji": "🐶", "sound": "Gâu gâu!",     "home": "farm",   "food": "🦴", "foodName": "Cục xương", "fact": "Cún con rất trung thành và thích vẫy đuôi!" },
+    { "id": "bunny",    "name": "Con thỏ",    "emoji": "🐰", "sound": "Nhảy tưng tưng!","home": "forest","food": "🥕", "foodName": "Cà rốt",    "fact": "Thỏ có đôi tai dài và nhảy rất nhanh!" },
+    { "id": "cow",      "name": "Con bò",     "emoji": "🐄", "sound": "Ùm bò!",       "home": "farm",   "food": "🌿", "foodName": "Cỏ xanh",   "fact": "Bò sữa cho chúng ta ly sữa thơm ngon!" },
+    { "id": "chicken",  "name": "Con gà",     "emoji": "🐔", "sound": "Cục tác!",     "home": "farm",   "food": "🌽", "foodName": "Hạt bắp",   "fact": "Gà mái đẻ trứng, gà trống gáy sáng!" },
+    { "id": "elephant", "name": "Con voi",    "emoji": "🐘", "sound": "Voi phun nước!","home": "forest","food": "🍌", "foodName": "Trái chuối","fact": "Voi to lớn có chiếc vòi dài thật khỏe!" },
+    { "id": "monkey",   "name": "Con khỉ",    "emoji": "🐒", "sound": "Khẹc khẹc!",   "home": "forest", "food": "🍌", "foodName": "Trái chuối","fact": "Khỉ leo cây rất giỏi và mê ăn chuối!" },
+    { "id": "whale",    "name": "Cá voi",     "emoji": "🐳", "sound": "Phun nước cao!","home": "sea",   "food": "🦐", "foodName": "Tôm nhỏ",   "fact": "Cá voi là bạn to lớn nhất dưới đại dương!" },
+    { "id": "octopus",  "name": "Bạch tuộc",  "emoji": "🐙", "sound": "Bơi lượn sóng!","home": "sea",   "food": "🦀", "foodName": "Cua nhỏ",   "fact": "Bạch tuộc có tám chiếc xúc tu mềm dẻo!" },
+    { "id": "duck",     "name": "Con vịt",    "emoji": "🦆", "sound": "Cạp cạp!",     "home": "farm",   "food": "🐟", "foodName": "Cá nhỏ",    "fact": "Vịt thích bơi lội cùng bạn trên mặt hồ!" }
+  ],
+  "songs": [
+    { "id": "buom", "title": "🦋 Kìa con bướm vàng", "notes": [0, 1, 2, 0, 0, 1, 2, 0, 2, 3, 4, 2, 3, 4] },
+    { "id": "sao",  "title": "⭐ Ngôi sao lấp lánh", "notes": [0, 0, 4, 4, 5, 5, 4, 3, 3, 2, 2, 1, 1, 0] },
+    { "id": "vit",  "title": "🦆 Một con vịt vui",   "notes": [0, 2, 4, 4, 5, 4, 2, 0, 1, 2, 3, 2, 1, 0] }
+  ]
+}
